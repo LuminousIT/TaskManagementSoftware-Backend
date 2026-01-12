@@ -40,3 +40,311 @@
 [2026-01-08 18:24:08,210] INFO in app: CORS enabled for origins: ['http://localhost:3000']
 [2026-01-08 18:24:08,210] INFO in app: Application started in development mode
 [2026-01-08 18:24:08,210] INFO in app: API version: 1.0.0
+[2026-01-09 18:52:08,751] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-09 18:52:08,752] INFO in app: Application started in development mode
+[2026-01-09 18:52:08,752] INFO in app: API version: 1.0.0
+[2026-01-09 18:52:08,941] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-09 18:52:08,941] INFO in app: Application started in development mode
+[2026-01-09 18:52:08,941] INFO in app: API version: 1.0.0
+[2026-01-10 00:38:42,940] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-10 00:38:42,940] INFO in app: Application started in development mode
+[2026-01-10 00:38:42,940] INFO in app: API version: 1.0.0
+[2026-01-10 00:46:08,844] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-10 00:46:08,844] INFO in app: Application started in development mode
+[2026-01-10 00:46:08,844] INFO in app: API version: 1.0.0
+[2026-01-10 00:54:36,429] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-10 00:54:36,429] INFO in app: Application started in development mode
+[2026-01-10 00:54:36,429] INFO in app: API version: 1.0.0
+[2026-01-10 00:57:04,164] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-10 00:57:04,164] INFO in app: Application started in development mode
+[2026-01-10 00:57:04,164] INFO in app: API version: 1.0.0
+[2026-01-10 01:24:04,617] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-10 01:24:04,617] INFO in app: Application started in development mode
+[2026-01-10 01:24:04,618] INFO in app: API version: 1.0.0
+[2026-01-12 07:28:15,954] INFO in database: Database initialized successfully
+[2026-01-12 07:28:15,957] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-12 07:28:15,957] INFO in app: Blueprints registerd successfully
+[2026-01-12 07:28:15,958] INFO in app: Application started in development mode
+[2026-01-12 07:28:15,958] INFO in app: API version: 1.0.0
+[2026-01-12 07:28:15,958] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-12 07:28:16,440] INFO in database: Database initialized successfully
+[2026-01-12 07:28:16,441] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 07:28:16,441] INFO in app: Blueprints registerd successfully
+[2026-01-12 07:28:16,441] INFO in app: Application started in development mode
+[2026-01-12 07:28:16,441] INFO in app: API version: 1.0.0
+[2026-01-12 07:28:16,441] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 07:51:13,524] INFO in database: Database initialized successfully
+[2026-01-12 07:51:13,525] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 07:51:13,525] INFO in app: Blueprints registerd successfully
+[2026-01-12 07:51:13,525] INFO in app: Application started in development mode
+[2026-01-12 07:51:13,525] INFO in app: API version: 1.0.0
+[2026-01-12 07:51:13,526] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 07:53:16,141] INFO in database: Database initialized successfully
+[2026-01-12 07:53:16,142] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 07:53:16,143] INFO in app: Blueprints registerd successfully
+[2026-01-12 07:53:16,143] INFO in app: Application started in development mode
+[2026-01-12 07:53:16,143] INFO in app: API version: 1.0.0
+[2026-01-12 07:53:16,143] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 08:17:52,650] INFO in database: Database initialized successfully
+[2026-01-12 08:17:52,652] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 08:17:52,653] INFO in app: Blueprints registerd successfully
+[2026-01-12 08:17:52,653] INFO in app: Application started in development mode
+[2026-01-12 08:17:52,653] INFO in app: API version: 1.0.0
+[2026-01-12 08:17:52,653] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 08:30:23,371] INFO in database: Database initialized successfully
+[2026-01-12 08:30:23,372] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 08:30:23,372] INFO in app: Blueprints registerd successfully
+[2026-01-12 08:30:23,372] INFO in app: Application started in development mode
+[2026-01-12 08:30:23,372] INFO in app: API version: 1.0.0
+[2026-01-12 08:30:23,372] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 09:32:49,347] INFO in database: Database initialized successfully
+[2026-01-12 09:32:49,348] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 09:32:49,348] INFO in app: Blueprints registerd successfully
+[2026-01-12 09:32:49,348] INFO in app: Application started in development mode
+[2026-01-12 09:32:49,348] INFO in app: API version: 1.0.0
+[2026-01-12 09:32:49,348] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 09:50:49,817] INFO in database: Database initialized successfully
+[2026-01-12 09:50:49,818] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 09:50:49,819] INFO in app: Blueprints registerd successfully
+[2026-01-12 09:50:49,819] INFO in app: Application started in development mode
+[2026-01-12 09:50:49,819] INFO in app: API version: 1.0.0
+[2026-01-12 09:50:49,819] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 09:53:28,907] INFO in database: Database initialized successfully
+[2026-01-12 09:53:28,908] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 09:53:28,909] INFO in app: Blueprints registerd successfully
+[2026-01-12 09:53:28,909] INFO in app: Application started in development mode
+[2026-01-12 09:53:28,909] INFO in app: API version: 1.0.0
+[2026-01-12 09:53:28,909] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 09:53:46,647] INFO in database: Database initialized successfully
+[2026-01-12 09:53:46,648] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 09:53:46,649] INFO in app: Blueprints registerd successfully
+[2026-01-12 09:53:46,649] INFO in app: Application started in development mode
+[2026-01-12 09:53:46,649] INFO in app: API version: 1.0.0
+[2026-01-12 09:53:46,649] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 09:59:04,711] INFO in database: Database initialized successfully
+[2026-01-12 09:59:04,712] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 09:59:04,713] INFO in app: Blueprints registerd successfully
+[2026-01-12 09:59:04,713] INFO in app: Application started in development mode
+[2026-01-12 09:59:04,713] INFO in app: API version: 1.0.0
+[2026-01-12 09:59:04,713] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 10:02:57,042] INFO in database: Database initialized successfully
+[2026-01-12 10:02:57,043] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 10:02:57,043] INFO in app: Blueprints registerd successfully
+[2026-01-12 10:02:57,044] INFO in app: Application started in development mode
+[2026-01-12 10:02:57,044] INFO in app: API version: 1.0.0
+[2026-01-12 10:02:57,044] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 10:04:37,297] INFO in database: Database initialized successfully
+[2026-01-12 10:04:37,299] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 10:04:37,299] INFO in app: Blueprints registerd successfully
+[2026-01-12 10:04:37,299] INFO in app: Application started in development mode
+[2026-01-12 10:04:37,299] INFO in app: API version: 1.0.0
+[2026-01-12 10:04:37,299] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 11:26:30,058] INFO in database: Database initialized successfully
+[2026-01-12 11:26:30,061] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 11:26:30,062] INFO in app: Blueprints registerd successfully
+[2026-01-12 11:26:30,062] INFO in app: Application started in development mode
+[2026-01-12 11:26:30,062] INFO in app: API version: 1.0.0
+[2026-01-12 11:26:30,062] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 11:36:58,132] INFO in database: Database initialized successfully
+[2026-01-12 11:36:58,133] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 11:36:58,134] INFO in app: Blueprints registerd successfully
+[2026-01-12 11:36:58,134] INFO in app: Application started in development mode
+[2026-01-12 11:36:58,134] INFO in app: API version: 1.0.0
+[2026-01-12 11:36:58,134] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 11:40:50,767] INFO in database: Database initialized successfully
+[2026-01-12 11:40:50,769] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 11:40:50,770] INFO in app: Blueprints registerd successfully
+[2026-01-12 11:40:50,770] INFO in app: Application started in development mode
+[2026-01-12 11:40:50,770] INFO in app: API version: 1.0.0
+[2026-01-12 11:40:50,770] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 11:47:28,697] INFO in database: Database initialized successfully
+[2026-01-12 11:47:28,699] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 11:47:28,699] INFO in app: Blueprints registerd successfully
+[2026-01-12 11:47:28,699] INFO in app: Application started in development mode
+[2026-01-12 11:47:28,699] INFO in app: API version: 1.0.0
+[2026-01-12 11:47:28,699] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 11:47:30,044] INFO in database: Database initialized successfully
+[2026-01-12 11:47:30,044] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 11:47:30,044] INFO in app: Blueprints registerd successfully
+[2026-01-12 11:47:30,045] INFO in app: Application started in development mode
+[2026-01-12 11:47:30,045] INFO in app: API version: 1.0.0
+[2026-01-12 11:47:30,045] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:01:40,017] INFO in database: Database initialized successfully
+[2026-01-12 12:01:40,019] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:01:40,019] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:01:40,020] INFO in app: Application started in development mode
+[2026-01-12 12:01:40,020] INFO in app: API version: 1.0.0
+[2026-01-12 12:01:40,020] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:03:26,270] INFO in database: Database initialized successfully
+[2026-01-12 12:03:26,271] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:03:26,271] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:03:26,271] INFO in app: Application started in development mode
+[2026-01-12 12:03:26,271] INFO in app: API version: 1.0.0
+[2026-01-12 12:03:26,271] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:03:53,206] INFO in database: Database initialized successfully
+[2026-01-12 12:03:53,207] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:03:53,207] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:03:53,208] INFO in app: Application started in development mode
+[2026-01-12 12:03:53,208] INFO in app: API version: 1.0.0
+[2026-01-12 12:03:53,208] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:04:52,806] INFO in database: Database initialized successfully
+[2026-01-12 12:04:52,808] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:04:52,809] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:04:52,809] INFO in app: Application started in development mode
+[2026-01-12 12:04:52,809] INFO in app: API version: 1.0.0
+[2026-01-12 12:04:52,809] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:11:23,518] INFO in database: Database initialized successfully
+[2026-01-12 12:11:23,520] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:11:23,521] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:11:23,521] INFO in app: Application started in development mode
+[2026-01-12 12:11:23,521] INFO in app: API version: 1.0.0
+[2026-01-12 12:11:23,521] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:15:21,355] INFO in database: Database initialized successfully
+[2026-01-12 12:15:21,356] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:15:21,357] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:15:21,357] INFO in app: Application started in development mode
+[2026-01-12 12:15:21,357] INFO in app: API version: 1.0.0
+[2026-01-12 12:15:21,357] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:24:24,087] INFO in database: Database initialized successfully
+[2026-01-12 12:24:24,088] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:24:24,089] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:24:24,089] INFO in app: Application started in development mode
+[2026-01-12 12:24:24,089] INFO in app: API version: 1.0.0
+[2026-01-12 12:24:24,089] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:24:45,926] INFO in database: Database initialized successfully
+[2026-01-12 12:24:45,927] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:24:45,928] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:24:45,928] INFO in app: Application started in development mode
+[2026-01-12 12:24:45,928] INFO in app: API version: 1.0.0
+[2026-01-12 12:24:45,928] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:25:51,656] INFO in database: Database initialized successfully
+[2026-01-12 12:25:51,658] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:25:51,659] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:25:51,659] INFO in app: Application started in development mode
+[2026-01-12 12:25:51,659] INFO in app: API version: 1.0.0
+[2026-01-12 12:25:51,659] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:26:10,436] INFO in database: Database initialized successfully
+[2026-01-12 12:26:10,436] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:26:10,437] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:26:10,438] INFO in app: Application started in development mode
+[2026-01-12 12:26:10,438] INFO in app: API version: 1.0.0
+[2026-01-12 12:26:10,438] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:26:49,636] INFO in database: Database initialized successfully
+[2026-01-12 12:26:49,637] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:26:49,638] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:26:49,638] INFO in app: Application started in development mode
+[2026-01-12 12:26:49,638] INFO in app: API version: 1.0.0
+[2026-01-12 12:26:49,638] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:29:34,071] INFO in database: Database initialized successfully
+[2026-01-12 12:29:34,072] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:29:34,073] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:29:34,073] INFO in app: Application started in development mode
+[2026-01-12 12:29:34,073] INFO in app: API version: 1.0.0
+[2026-01-12 12:29:34,073] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:34:52,018] INFO in database: Database initialized successfully
+[2026-01-12 12:34:52,019] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:34:52,021] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:34:52,021] INFO in app: Application started in development mode
+[2026-01-12 12:34:52,021] INFO in app: API version: 1.0.0
+[2026-01-12 12:34:52,021] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:35:25,041] INFO in database: Database initialized successfully
+[2026-01-12 12:35:25,042] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-12 12:35:25,043] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:35:25,044] INFO in app: Application started in development mode
+[2026-01-12 12:35:25,044] INFO in app: API version: 1.0.0
+[2026-01-12 12:35:25,044] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-12 12:38:37,082] INFO in database: Database initialized successfully
+[2026-01-12 12:38:37,083] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-12 12:38:37,084] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:38:37,084] INFO in app: Application started in development mode
+[2026-01-12 12:38:37,084] INFO in app: API version: 1.0.0
+[2026-01-12 12:38:37,084] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-12 12:38:37,547] INFO in database: Database initialized successfully
+[2026-01-12 12:38:37,548] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:38:37,549] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:38:37,549] INFO in app: Application started in development mode
+[2026-01-12 12:38:37,549] INFO in app: API version: 1.0.0
+[2026-01-12 12:38:37,549] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:46:38,421] INFO in database: Database initialized successfully
+[2026-01-12 12:46:38,422] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-12 12:46:38,423] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:46:38,423] INFO in app: Application started in development mode
+[2026-01-12 12:46:38,423] INFO in app: API version: 1.0.0
+[2026-01-12 12:46:38,423] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-12 12:46:38,879] INFO in database: Database initialized successfully
+[2026-01-12 12:46:38,880] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:46:38,881] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:46:38,881] INFO in app: Application started in development mode
+[2026-01-12 12:46:38,881] INFO in app: API version: 1.0.0
+[2026-01-12 12:46:38,881] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 12:49:19,842] INFO in database: Database initialized successfully
+[2026-01-12 12:49:19,843] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-12 12:49:19,844] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:49:19,845] INFO in app: Application started in development mode
+[2026-01-12 12:49:19,845] INFO in app: API version: 1.0.0
+[2026-01-12 12:49:19,845] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-12 12:49:20,184] INFO in database: Database initialized successfully
+[2026-01-12 12:49:20,185] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 12:49:20,186] INFO in app: Blueprints registerd successfully
+[2026-01-12 12:49:20,186] INFO in app: Application started in development mode
+[2026-01-12 12:49:20,186] INFO in app: API version: 1.0.0
+[2026-01-12 12:49:20,186] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 13:03:51,119] INFO in database: Database initialized successfully
+[2026-01-12 13:03:51,120] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 13:03:51,121] INFO in app: Blueprints registerd successfully
+[2026-01-12 13:03:51,122] INFO in app: Application started in development mode
+[2026-01-12 13:03:51,122] INFO in app: API version: 1.0.0
+[2026-01-12 13:03:51,122] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 13:04:10,037] INFO in database: Database initialized successfully
+[2026-01-12 13:04:10,039] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 13:04:10,040] INFO in app: Blueprints registerd successfully
+[2026-01-12 13:04:10,041] INFO in app: Application started in development mode
+[2026-01-12 13:04:10,041] INFO in app: API version: 1.0.0
+[2026-01-12 13:04:10,041] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 13:08:40,688] ERROR in error_handlers: Unexpected error: 'JWT_SECRET_KEY'
+Traceback (most recent call last):
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/v1/routes/auth.py", line 36, in register
+    result = AuthService.register(
+        email= data.get("email"),
+    ...<3 lines>...
+        user_agent=get_user_agent()
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/services/auth_service.py", line 81, in register
+    access_token, access_expires = generate_access_token(
+                                   ~~~~~~~~~~~~~~~~~~~~~^
+        str(user.id), user.email,  user.name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/utils/jwt_utils.py", line 27, in generate_access_token
+    current_app.config["JWT_SECRET_KEY"],
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'JWT_SECRET_KEY'
+[2026-01-12 13:10:34,558] INFO in database: Database initialized successfully
+[2026-01-12 13:10:34,559] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 13:10:34,560] INFO in app: Blueprints registerd successfully
+[2026-01-12 13:10:34,560] INFO in app: Application started in development mode
+[2026-01-12 13:10:34,560] INFO in app: API version: 1.0.0
+[2026-01-12 13:10:34,560] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-12 13:11:12,696] ERROR in error_handlers: Unexpected error: 'refresh _token'
+Traceback (most recent call last):
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/v1/routes/auth.py", line 52, in register
+    result['refresh _token'],
+    ~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'refresh _token'
+[2026-01-12 13:11:39,139] INFO in database: Database initialized successfully
+[2026-01-12 13:11:39,141] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-12 13:11:39,142] INFO in app: Blueprints registerd successfully
+[2026-01-12 13:11:39,142] INFO in app: Application started in development mode
+[2026-01-12 13:11:39,142] INFO in app: API version: 1.0.0
+[2026-01-12 13:11:39,142] INFO in app: Database: localhost:5432/tms_dev
