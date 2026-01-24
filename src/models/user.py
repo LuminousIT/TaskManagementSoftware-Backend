@@ -55,6 +55,20 @@ class User(db.Model):
         lazy='dynamic'
     )
 
+    tasks = relationship(
+        'Task',
+        back_populates='user',
+        cascade="all, delete-orphan",
+        lazy='dynamic'
+    )
+
+    tags = relationship(
+        'Tag',
+        back_populates='user',
+        cascade='all, delete-orphan',
+        lazy='dynamic'
+    )
+
     def to_dict(self, include_timestamps=True):
         """
         Docstring for to_dict

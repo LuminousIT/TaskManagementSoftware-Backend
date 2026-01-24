@@ -5,6 +5,9 @@
 - [Getting Started](#getting-started)
 - [Authentication](#authentication)
 - [API Endpoints](#api-endpoints)
+- [Task Management](#task-management)
+- [Data Models](#data-models)
+- [Advanced Features](#advanced-features)
 - [Testing Guide](#testing-guide)
 - [Error Handling](#error-handling)
 - [Security](#security)
@@ -15,7 +18,16 @@
 
 This is a RESTful API for a Task Management System built with Flask. The API uses JWT-based authentication with access and refresh tokens.
 
-**Base URL:** `http://localhost:5001/api/v1`
+**Features:**
+- User authentication with JWT tokens
+- Task CRUD operations with soft delete
+- Tag-based task categorization
+- Advanced filtering, search, and pagination
+- Optimistic locking for conflict prevention
+- Bulk operations for efficient syncing
+- Offline sync support
+
+**Base URL:** `http://localhost:5000/api/v1`
 
 **Tech Stack:**
 - Flask 3.1.2
@@ -60,7 +72,7 @@ JWT_REFRESH_TOKEN_EXPIRES_LONG=2592000
 
 # Server Configuration
 HOST=0.0.0.0
-PORT=5001
+PORT=5000
 DEBUG=True
 ENV=development
 
@@ -124,7 +136,7 @@ Check if the API is running.
 
 **Request:**
 ```bash
-curl http://localhost:5001/api/v1/health
+curl http://localhost:5000/api/v1/health
 ```
 
 **Response: 200 OK**
@@ -143,7 +155,7 @@ Create a new user account.
 
 **Request:**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/register \
+curl -X POST http://localhost:5000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -197,7 +209,7 @@ Authenticate an existing user.
 
 **Request:**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/login \
+curl -X POST http://localhost:5000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -248,7 +260,7 @@ Get current authenticated user information.
 
 **Request:**
 ```bash
-curl -X GET http://localhost:5001/api/v1/auth/me \
+curl -X GET http://localhost:5000/api/v1/auth/me \
   -H "Authorization: Bearer <access_token>"
 ```
 
@@ -276,7 +288,7 @@ Get a new access token using refresh token.
 
 **Request:**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/refresh \
+curl -X POST http://localhost:5000/api/v1/auth/refresh \
   -b cookies.txt \
   -c cookies.txt
 ```
@@ -306,7 +318,7 @@ Logout and invalidate refresh token.
 
 **Request:**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/logout \
+curl -X POST http://localhost:5000/api/v1/auth/logout \
   -b cookies.txt
 ```
 
@@ -325,6 +337,886 @@ Set-Cookie: refresh_token=; Path=/api/v1/auth; Max-Age=0
 
 ---
 
+## Task Management
+
+The Task Management API provides comprehensive endpoints for managing tasks with support for tagging, filtering, pagination, search, and offline synchronization.
+
+**Key Features:**
+- **CRUD Operations**: Create, read, update, and delete tasks
+- **Soft Delete**: Tasks are marked as deleted rather than permanently removed
+- **Tags**: Organize tasks with color-coded tags (many-to-many relationship)
+- **Search**: Case-insensitive search across title and description
+- **Filtering**: Filter by status, priority, due date, tags, and more
+- **Pagination**: Efficient data loading with configurable page sizes
+- **Optimistic Locking**: Version-based conflict detection for concurrent updates
+- **Bulk Operations**: Process multiple create/update/delete operations in a single request
+- **Offline Sync**: Support for offline clients with `clientId`, `tempId`, and `lastSyncedAt`
+
+All task endpoints require authentication via Bearer token.
+
+---
+
+### GET /api/v1/tasks
+
+List all tasks for the authenticated user with optional filtering, search, and pagination.
+
+**Authentication:** Required (Bearer token)
+
+**Query Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `page` | integer | No | 1 | Page number for pagination |
+| `limit` | integer | No | 50 | Items per page (min: 1, max: 100) |
+| `status` | string | No | - | Filter by status: `todo`, `in-progress`, `done` |
+| `priority` | string | No | - | Filter by priority: `low`, `medium`, `high`, `urgent` |
+| `dueAfter` | string | No | - | Tasks due after this date (YYYY-MM-DD) |
+| `dueBefore` | string | No | - | Tasks due before this date (YYYY-MM-DD) |
+| `hasNoDueDate` | boolean | No | false | Filter for tasks with no due date |
+| `search` | string | No | - | Search in title and description (case-insensitive) |
+| `tags` | string | No | - | Comma-separated tag IDs to filter by |
+| `isDeleted` | boolean | No | false | Include deleted tasks |
+| `lastSyncedAt` | ISO8601 | No | - | Return tasks updated after this timestamp |
+| `sortBy` | string | No | "createdAt" | Sort field: `createdAt`, `updatedAt`, `dueDate`, `priority`, `title`, `status` |
+| `sortOrder` | string | No | "desc" | Sort direction: `asc` or `desc` |
+
+**Request:**
+```bash
+# Get all tasks (default sorting: newest first)
+curl -X GET http://localhost:5000/api/v1/tasks \
+  -H "Authorization: Bearer <access_token>"
+
+# Filter by status and priority
+curl -X GET "http://localhost:5000/api/v1/tasks?status=todo&priority=high" \
+  -H "Authorization: Bearer <access_token>"
+
+# Search with pagination
+curl -X GET "http://localhost:5000/api/v1/tasks?search=meeting&page=1&limit=20" \
+  -H "Authorization: Bearer <access_token>"
+
+# Filter by due date range
+curl -X GET "http://localhost:5000/api/v1/tasks?dueAfter=2024-01-01&dueBefore=2024-12-31" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK**
+```json
+{
+  "tasks": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+      "title": "Complete project documentation",
+      "description": "Write comprehensive API documentation",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2024-12-31",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-20T15:30:00Z",
+      "isDeleted": false,
+      "deletedAt": null,
+      "version": 3,
+      "lastSyncedAt": null,
+      "clientId": "web-app-123",
+      "tags": [
+        {
+          "id": "650e8400-e29b-41d4-a716-446655440001",
+          "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+          "name": "Work",
+          "color": "#FF5733",
+          "createdAt": "2024-01-01T10:00:00Z",
+          "updatedAt": "2024-01-01T10:00:00Z"
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total": 150,
+    "totalPages": 3,
+    "hasMore": true
+  },
+  "filters": {
+    "applied": ["status: in-progress", "priority: high"]
+  },
+  "syncMetadata": {
+    "latestVersion": 42,
+    "serverTime": "2024-01-24T10:00:00Z"
+  }
+}
+```
+
+**Error Responses:**
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
+### POST /api/v1/tasks
+
+Create a new task for the authenticated user.
+
+**Authentication:** Required
+
+**Request:**
+```bash
+curl -X POST http://localhost:5000/api/v1/tasks \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "New task",
+    "description": "Task description here",
+    "status": "todo",
+    "priority": "medium",
+    "dueDate": "2024-12-31",
+    "tags": ["650e8400-e29b-41d4-a716-446655440001"],
+    "clientId": "mobile-app-456",
+    "tempId": "temp-123"
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "title": "New task",
+  "description": "Task description here",
+  "status": "todo",
+  "priority": "medium",
+  "dueDate": "2024-12-31",
+  "tags": ["650e8400-e29b-41d4-a716-446655440001"],
+  "clientId": "mobile-app-456",
+  "tempId": "temp-123"
+}
+```
+
+**Validation Rules:**
+| Field | Type | Required | Constraints |
+|-------|------|----------|-------------|
+| `title` | string | Yes | Non-empty, max 255 characters |
+| `description` | string | Yes | Non-empty |
+| `status` | string | No | Enum: `todo` (default), `in-progress`, `done` |
+| `priority` | string | No | Enum: `low`, `medium` (default), `high`, `urgent` |
+| `dueDate` | string | No | Format: YYYY-MM-DD |
+| `tags` | array | No | Array of valid tag UUIDs (max 20) |
+| `clientId` | string | Yes | Non-empty, max 100 characters |
+| `tempId` | string | No | Temporary ID for offline sync |
+
+**Response: 201 Created**
+```json
+{
+  "task": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "title": "New task",
+    "description": "Task description here",
+    "status": "todo",
+    "priority": "medium",
+    "dueDate": "2024-12-31",
+    "createdAt": "2024-01-24T10:00:00Z",
+    "updatedAt": "2024-01-24T10:00:00Z",
+    "isDeleted": false,
+    "deletedAt": null,
+    "version": 1,
+    "lastSyncedAt": null,
+    "clientId": "mobile-app-456",
+    "tags": []
+  },
+  "tempId": "temp-123"
+}
+```
+
+**Error Responses:**
+- `400 Bad Request` (VALIDATION_ERROR): Invalid input data
+- `400 Bad Request` (INVALID_TAG): One or more tag IDs are invalid
+- `400 Bad Request` (INVALID_REQUEST): Request body is required
+
+---
+
+### GET /api/v1/tasks/<task_id>
+
+Get a specific task by ID.
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `task_id` | UUID | The ID of the task to retrieve |
+
+**Request:**
+```bash
+curl -X GET http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000 \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK**
+```json
+{
+  "task": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "title": "Task title",
+    "description": "Task description",
+    "status": "todo",
+    "priority": "high",
+    "dueDate": "2024-12-31",
+    "createdAt": "2024-01-24T10:00:00Z",
+    "updatedAt": "2024-01-24T10:00:00Z",
+    "isDeleted": false,
+    "deletedAt": null,
+    "version": 1,
+    "lastSyncedAt": null,
+    "clientId": "web-app-123",
+    "tags": []
+  }
+}
+```
+
+**Error Responses:**
+- `404 Not Found` (TASK_NOT_FOUND): Task does not exist
+- `403 Forbidden`: Not authorized to access this task
+
+---
+
+### PUT /api/v1/tasks/<task_id>
+
+Perform a full update of a task. All fields must be provided.
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `task_id` | UUID | The ID of the task to update |
+
+**Request:**
+```bash
+curl -X PUT http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Updated title",
+    "description": "Updated description",
+    "status": "in-progress",
+    "priority": "high",
+    "dueDate": "2024-12-31",
+    "tags": [],
+    "version": 1,
+    "clientId": "web-app-123"
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "title": "Updated title",
+  "description": "Updated description",
+  "status": "in-progress",
+  "priority": "high",
+  "dueDate": "2024-12-31",
+  "tags": [],
+  "version": 1,
+  "clientId": "web-app-123"
+}
+```
+
+**Note:** The `version` field is required for optimistic locking. It must match the current task version.
+
+**Response: 200 OK** (Success)
+```json
+{
+  "task": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "title": "Updated title",
+    "description": "Updated description",
+    "status": "in-progress",
+    "priority": "high",
+    "dueDate": "2024-12-31",
+    "createdAt": "2024-01-24T10:00:00Z",
+    "updatedAt": "2024-01-24T10:05:00Z",
+    "isDeleted": false,
+    "deletedAt": null,
+    "version": 2,
+    "lastSyncedAt": null,
+    "clientId": "web-app-123",
+    "tags": []
+  },
+  "conflict": {
+    "hasConflict": false
+  }
+}
+```
+
+**Error Responses:**
+- `404 Not Found` (TASK_NOT_FOUND): Task does not exist
+- `403 Forbidden`: Not authorized to access this task
+- `409 Conflict`: Version mismatch - task was modified by another client
+- `400 Bad Request` (VALIDATION_ERROR): Invalid input data
+
+---
+
+### PATCH /api/v1/tasks/<task_id>
+
+Perform a partial update of a task. Only modified fields need to be provided.
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `task_id` | UUID | The ID of the task to update |
+
+**Request:**
+```bash
+curl -X PATCH http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "done",
+    "version": 2,
+    "clientId": "web-app-123"
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "status": "done",
+  "version": 2,
+  "clientId": "web-app-123"
+}
+```
+
+**Note:** Only fields present in the request body will be updated. `version` and `clientId` are always required.
+
+**Response: 200 OK**
+```json
+{
+  "task": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "title": "Updated title",
+    "description": "Updated description",
+    "status": "done",
+    "priority": "high",
+    "dueDate": "2024-12-31",
+    "createdAt": "2024-01-24T10:00:00Z",
+    "updatedAt": "2024-01-24T10:10:00Z",
+    "isDeleted": false,
+    "deletedAt": null,
+    "version": 3,
+    "lastSyncedAt": null,
+    "clientId": "web-app-123",
+    "tags": []
+  },
+  "conflict": {
+    "hasConflict": false
+  }
+}
+```
+
+**Error Responses:** Same as PUT endpoint
+
+---
+
+### DELETE /api/v1/tasks/<task_id>
+
+Delete a task (soft delete by default, or permanent delete with `permanent=true`).
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `task_id` | UUID | The ID of the task to delete |
+
+**Query Parameters:**
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `version` | integer | Yes | - | Current version of the task (for optimistic locking) |
+| `permanent` | boolean | No | false | If true, permanently delete; otherwise soft delete |
+
+**Request:**
+```bash
+# Soft delete (default)
+curl -X DELETE "http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000?version=3" \
+  -H "Authorization: Bearer <access_token>"
+
+# Permanent delete
+curl -X DELETE "http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000?version=3&permanent=true" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK** (Soft Delete)
+```json
+{
+  "success": true,
+  "deletedAt": "2024-01-24T10:15:00Z",
+  "task": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "title": "Updated title",
+    "description": "Updated description",
+    "status": "done",
+    "priority": "high",
+    "dueDate": "2024-12-31",
+    "createdAt": "2024-01-24T10:00:00Z",
+    "updatedAt": "2024-01-24T10:15:00Z",
+    "isDeleted": true,
+    "deletedAt": "2024-01-24T10:15:00Z",
+    "version": 4,
+    "lastSyncedAt": null,
+    "clientId": "web-app-123",
+    "tags": []
+  }
+}
+```
+
+**Response: 200 OK** (Permanent Delete)
+```json
+{
+  "success": true,
+  "deletedAt": "2024-01-24T10:15:00Z",
+  "message": "Task permanently deleted"
+}
+```
+
+**Error Responses:**
+- `404 Not Found` (TASK_NOT_FOUND): Task does not exist
+- `403 Forbidden`: Not authorized to access this task
+- `409 Conflict`: Version mismatch
+- `400 Bad Request`: Invalid version parameter
+
+---
+
+### POST /api/v1/tasks/bulk
+
+Perform bulk operations (create, update, delete) in a single request for efficient syncing.
+
+**Authentication:** Required
+
+**Request:**
+```bash
+curl -X POST http://localhost:5000/api/v1/tasks/bulk \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "timestamp": "2024-01-24T10:00:00Z",
+    "operations": [
+      {
+        "type": "create",
+        "tempId": "temp-1",
+        "data": {
+          "title": "Task 1",
+          "description": "Description 1",
+          "priority": "high"
+        }
+      },
+      {
+        "type": "update",
+        "taskId": "550e8400-e29b-41d4-a716-446655440000",
+        "version": 1,
+        "data": {
+          "status": "done"
+        }
+      },
+      {
+        "type": "delete",
+        "taskId": "550e8400-e29b-41d4-a716-446655440001",
+        "version": 2
+      }
+    ]
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "clientId": "mobile-app-456",
+  "timestamp": "2024-01-24T10:00:00Z",
+  "operations": [
+    {
+      "type": "create",
+      "tempId": "unique-temp-id",
+      "data": {
+        "title": "Task Title",
+        "description": "Description",
+        "status": "todo",
+        "priority": "medium",
+        "dueDate": "2024-12-31",
+        "tags": []
+      }
+    },
+    {
+      "type": "update",
+      "taskId": "550e8400-e29b-41d4-a716-446655440000",
+      "version": 1,
+      "data": {
+        "status": "done"
+      }
+    },
+    {
+      "type": "delete",
+      "taskId": "550e8400-e29b-41d4-a716-446655440001",
+      "version": 1
+    }
+  ]
+}
+```
+
+**Validation Rules:**
+- `clientId`: Required, non-empty string, max 100 characters
+- `operations`: Array of 1-100 operations
+- Each operation must have valid `type` (create, update, delete)
+- Update/Delete operations must include `taskId` and `version`
+- Create operations must include `data` with required fields
+
+**Response: 200 OK**
+```json
+{
+  "results": [
+    {
+      "success": true,
+      "tempId": "temp-1",
+      "taskId": "550e8400-e29b-41d4-a716-446655440002",
+      "task": {
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "title": "Task 1",
+        "description": "Description 1",
+        "status": "todo",
+        "priority": "high",
+        "dueDate": null,
+        "createdAt": "2024-01-24T10:00:00Z",
+        "updatedAt": "2024-01-24T10:00:00Z",
+        "isDeleted": false,
+        "deletedAt": null,
+        "version": 1,
+        "lastSyncedAt": null,
+        "clientId": "mobile-app-456",
+        "tags": []
+      }
+    },
+    {
+      "success": true,
+      "taskId": "550e8400-e29b-41d4-a716-446655440000",
+      "task": {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "title": "Original Title",
+        "description": "Original Description",
+        "status": "done",
+        "priority": "medium",
+        "dueDate": null,
+        "createdAt": "2024-01-24T09:00:00Z",
+        "updatedAt": "2024-01-24T10:00:00Z",
+        "isDeleted": false,
+        "deletedAt": null,
+        "version": 2,
+        "lastSyncedAt": null,
+        "clientId": "mobile-app-456",
+        "tags": []
+      }
+    },
+    {
+      "success": true,
+      "taskId": "550e8400-e29b-41d4-a716-446655440001",
+      "deletedAt": "2024-01-24T10:00:00Z"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "succeeded": 3,
+    "failed": 0,
+    "conflicts": 0
+  }
+}
+```
+
+**Error Responses:**
+- `400 Bad Request` (VALIDATION_ERROR): Missing clientId or invalid operations
+- `413 Payload Too Large` (PAYLOAD_TOO_LARGE): More than 100 operations
+
+---
+
+## Data Models
+
+### Task Model
+
+The Task model represents a task in the system with full support for versioning, soft delete, and tagging.
+
+**Fields:**
+
+| Field | Type | Nullable | Default | Constraints |
+|-------|------|----------|---------|-------------|
+| `id` | UUID | No | auto-generated | Primary key |
+| `userId` | UUID | No | - | Foreign key to User (CASCADE delete) |
+| `title` | string | No | - | Max 255 chars, non-empty (trimmed) |
+| `description` | string | No | - | Non-empty (trimmed) |
+| `status` | string | No | 'todo' | Enum: `todo`, `in-progress`, `done` |
+| `priority` | string | No | 'medium' | Enum: `low`, `medium`, `high`, `urgent` |
+| `dueDate` | date | Yes | null | Format: YYYY-MM-DD |
+| `createdAt` | datetime | No | current time | ISO 8601 format with timezone |
+| `updatedAt` | datetime | No | current time | Updated automatically on modification |
+| `isDeleted` | boolean | No | false | Soft delete flag |
+| `deletedAt` | datetime | Yes | null | Populated on soft delete |
+| `version` | integer | No | 1 | Incremented on each update for optimistic locking |
+| `lastSyncedAt` | datetime | Yes | null | Sync tracking for offline clients |
+| `clientId` | string | No | - | Max 100 chars, identifies the source client |
+
+**Relationships:**
+- **User**: Many-to-One relationship (many tasks belong to one user)
+- **Tags**: Many-to-Many relationship through TaskTag join table
+
+**Constraints:**
+- `status` must be one of: 'todo', 'in-progress', 'done'
+- `priority` must be one of: 'low', 'medium', 'high', 'urgent'
+- `title` must be non-empty after trimming whitespace
+
+**Database Indexes:**
+- `idx_tasks_user_active`: (userId, isDeleted) - for querying active tasks
+- `idx_tasks_status`: (status) - for filtering by status
+- `idx_tasks_priority`: (priority) - for filtering by priority
+- `idx_tasks_due_date`: (dueDate) - for due date queries
+- `idx_tasks_created`: (createdAt) - for sorting by creation date
+- `idx_tasks_updated`: (updatedAt) - for sync operations
+- `idx_tasks_user_status`: (userId, status, updatedAt) - composite for common queries
+- `idx_tasks_user_sync`: (userId, updatedAt, isDeleted) - for offline sync
+
+---
+
+### Tag Model
+
+Tags allow users to categorize and organize their tasks with color-coded labels.
+
+**Fields:**
+
+| Field | Type | Nullable | Default | Constraints |
+|-------|------|----------|---------|-------------|
+| `id` | UUID | No | auto-generated | Primary key |
+| `userId` | UUID | No | - | Foreign key to User (CASCADE delete) |
+| `name` | string | No | - | Max 50 characters |
+| `color` | string | No | '#808080' | Hex color code (7 chars including #) |
+| `createdAt` | datetime | No | current time | ISO 8601 format with timezone |
+| `updatedAt` | datetime | No | current time | Updated automatically on modification |
+
+**Relationships:**
+- **User**: Many-to-One relationship (many tags belong to one user)
+- **Tasks**: Many-to-Many relationship through TaskTag join table
+
+**Constraints:**
+- Unique constraint on (userId, name): Each user can have only one tag with a given name
+
+---
+
+### TaskTag Join Table
+
+The TaskTag model is a junction table that manages the many-to-many relationship between Tasks and Tags.
+
+**Fields:**
+
+| Field | Type | Constraints |
+|-------|------|-------------|
+| `taskId` | UUID | Foreign key to Task (CASCADE delete), part of composite primary key |
+| `tagId` | UUID | Foreign key to Tag (CASCADE delete), part of composite primary key |
+
+**Purpose:** Allows a task to have multiple tags, and a tag to be assigned to multiple tasks.
+
+---
+
+## Advanced Features
+
+### Pagination
+
+All list endpoints support pagination to efficiently handle large datasets.
+
+**How it works:**
+- Use `page` parameter to specify which page to retrieve (default: 1)
+- Use `limit` parameter to specify items per page (default: 50, max: 100)
+- Response includes `pagination` object with metadata
+
+**Example:**
+```bash
+# Get second page with 20 items
+curl -X GET "http://localhost:5000/api/v1/tasks?page=2&limit=20" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Pagination Response:**
+```json
+{
+  "tasks": [...],
+  "pagination": {
+    "page": 2,
+    "limit": 20,
+    "total": 150,
+    "totalPages": 8,
+    "hasMore": true
+  }
+}
+```
+
+---
+
+### Filtering and Search
+
+Tasks can be filtered by multiple criteria simultaneously for powerful querying.
+
+**Available Filters:**
+- **Status**: Filter by one or more task statuses
+- **Priority**: Filter by one or more priority levels
+- **Due Date**: Filter by date range (before/after)
+- **Tags**: Filter by tag IDs
+- **Deleted**: Include or exclude deleted tasks
+- **Search**: Case-insensitive text search across title and description
+
+**Example - Multiple Filters:**
+```bash
+curl -X GET "http://localhost:5000/api/v1/tasks?status=todo&priority=high&search=meeting&dueAfter=2024-01-01" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+This returns all high-priority, todo tasks containing "meeting" in title or description, due after January 1, 2024.
+
+---
+
+### Optimistic Locking
+
+Optimistic locking prevents data loss from concurrent updates using version numbers.
+
+**How it works:**
+1. Each task has a `version` field that starts at 1
+2. When updating, the client must provide the current `version`
+3. Server checks if the version matches
+4. If version matches: update succeeds, version increments
+5. If version doesn't match: update fails with 409 Conflict
+
+**Example - Successful Update:**
+```bash
+# Task currently at version 1
+curl -X PATCH http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "done",
+    "version": 1,
+    "clientId": "web-app-123"
+  }'
+
+# Response: version is now 2
+{
+  "task": {..., "version": 2},
+  "conflict": {"hasConflict": false}
+}
+```
+
+**Example - Conflict:**
+```bash
+# Trying to update with outdated version
+curl -X PATCH http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "done",
+    "version": 1,
+    "clientId": "web-app-123"
+  }'
+
+# Response: 409 Conflict
+{
+  "error": "CONFLICT",
+  "message": "Task modified by another client",
+  "details": {
+    "clientVersion": 1,
+    "serverVersion": 3
+  }
+}
+```
+
+---
+
+### Offline Sync
+
+The API supports offline-first clients with several features designed for sync:
+
+**Key Fields for Sync:**
+- **clientId**: Identifies which client made the change
+- **tempId**: Temporary ID for offline-created tasks
+- **version**: Detects conflicts
+- **lastSyncedAt**: Query parameter to get changes since last sync
+
+**Offline Create Pattern:**
+```json
+{
+  "title": "Offline Task",
+  "description": "Created while offline",
+  "clientId": "mobile-app-456",
+  "tempId": "offline-temp-123"
+}
+```
+
+**Response maps tempId to server ID:**
+```json
+{
+  "task": {"id": "550e8400-...", ...},
+  "tempId": "offline-temp-123"
+}
+```
+
+**Sync Pattern - Get Changes:**
+```bash
+# Get all tasks updated since last sync
+curl -X GET "http://localhost:5000/api/v1/tasks?lastSyncedAt=2024-01-24T09:00:00Z" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+---
+
+### Bulk Operations
+
+Process multiple operations in a single request for efficient syncing.
+
+**Benefits:**
+- Reduces network roundtrips
+- Atomic processing (all or nothing per operation)
+- Returns individual results for each operation
+
+**Supported Operations:**
+- **create**: Create new tasks
+- **update**: Update existing tasks (partial update)
+- **delete**: Delete tasks (soft delete)
+
+**Example:**
+```bash
+curl -X POST http://localhost:5000/api/v1/tasks/bulk \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "operations": [
+      {"type": "create", "tempId": "t1", "data": {"title": "Task 1", "description": "Desc 1"}},
+      {"type": "update", "taskId": "550e8400-...", "version": 1, "data": {"status": "done"}},
+      {"type": "delete", "taskId": "650e8400-...", "version": 2}
+    ]
+  }'
+```
+
+**Response:**
+```json
+{
+  "results": [
+    {"success": true, "tempId": "t1", "taskId": "750e8400-...", "task": {...}},
+    {"success": true, "taskId": "550e8400-...", "task": {...}},
+    {"success": true, "taskId": "650e8400-...", "deletedAt": "2024-01-24T10:00:00Z"}
+  ],
+  "summary": {"total": 3, "succeeded": 3, "failed": 0, "conflicts": 0}
+}
+```
+
+---
+
 ## Testing Guide
 
 ### Manual Testing with cURL
@@ -333,7 +1225,7 @@ Set-Cookie: refresh_token=; Path=/api/v1/auth; Max-Age=0
 
 **1. Register a new user**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/register \
+curl -X POST http://localhost:5000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email": "test@example.com",
@@ -348,20 +1240,127 @@ Copy the `accessToken` from the response.
 
 **3. Test protected endpoint**
 ```bash
-curl -X GET http://localhost:5001/api/v1/auth/me \
+curl -X GET http://localhost:5000/api/v1/auth/me \
   -H "Authorization: Bearer YOUR_ACCESS_TOKEN_HERE"
 ```
 
 **4. Refresh the access token**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/refresh \
+curl -X POST http://localhost:5000/api/v1/auth/refresh \
   -b cookies.txt -c cookies.txt -v
 ```
 
 **5. Logout**
 ```bash
-curl -X POST http://localhost:5001/api/v1/auth/logout \
+curl -X POST http://localhost:5000/api/v1/auth/logout \
   -b cookies.txt
+```
+
+---
+
+### Complete Task Management Workflow
+
+This example demonstrates a complete workflow for managing tasks.
+
+**1. Login and save the access token**
+```bash
+curl -X POST http://localhost:5000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "test@example.com", "password": "TestPass123!"}' \
+  -c cookies.txt
+
+# Save the accessToken from the response
+export TOKEN="<access_token_from_response>"
+```
+
+**2. Create your first task**
+```bash
+curl -X POST http://localhost:5000/api/v1/tasks \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Complete API documentation",
+    "description": "Write comprehensive documentation for all endpoints",
+    "status": "todo",
+    "priority": "high",
+    "dueDate": "2024-12-31",
+    "clientId": "web-app-123"
+  }'
+
+# Save the task ID from the response
+export TASK_ID="<task_id_from_response>"
+```
+
+**3. List all tasks**
+```bash
+curl -X GET http://localhost:5000/api/v1/tasks \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**4. Update task status**
+```bash
+curl -X PATCH http://localhost:5000/api/v1/tasks/$TASK_ID \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "in-progress",
+    "version": 1,
+    "clientId": "web-app-123"
+  }'
+```
+
+**5. Search for tasks**
+```bash
+curl -X GET "http://localhost:5000/api/v1/tasks?search=documentation&status=in-progress" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**6. Mark task as complete**
+```bash
+curl -X PATCH http://localhost:5000/api/v1/tasks/$TASK_ID \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "done",
+    "version": 2,
+    "clientId": "web-app-123"
+  }'
+```
+
+**7. Delete task (soft delete)**
+```bash
+curl -X DELETE "http://localhost:5000/api/v1/tasks/$TASK_ID?version=3" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**8. Bulk operations**
+```bash
+curl -X POST http://localhost:5000/api/v1/tasks/bulk \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "web-app-123",
+    "operations": [
+      {
+        "type": "create",
+        "tempId": "temp-1",
+        "data": {
+          "title": "Review pull requests",
+          "description": "Review pending PRs",
+          "priority": "medium"
+        }
+      },
+      {
+        "type": "create",
+        "tempId": "temp-2",
+        "data": {
+          "title": "Write unit tests",
+          "description": "Add tests for task endpoints",
+          "priority": "high"
+        }
+      }
+    ]
+  }'
 ```
 
 ---
@@ -371,12 +1370,12 @@ curl -X POST http://localhost:5001/api/v1/auth/logout \
 #### Test validation errors (400)
 ```bash
 # Invalid email
-curl -X POST http://localhost:5001/api/v1/auth/register \
+curl -X POST http://localhost:5000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email": "invalid-email", "password": "Pass123!", "name": "Test"}'
 
 # Weak password (missing uppercase)
-curl -X POST http://localhost:5001/api/v1/auth/register \
+curl -X POST http://localhost:5000/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email": "test@example.com", "password": "password123", "name": "Test"}'
 ```
@@ -385,7 +1384,7 @@ curl -X POST http://localhost:5001/api/v1/auth/register \
 ```bash
 # Make 6 failed login attempts
 for i in {1..6}; do
-  curl -X POST http://localhost:5001/api/v1/auth/login \
+  curl -X POST http://localhost:5000/api/v1/auth/login \
     -H "Content-Type: application/json" \
     -d '{"email": "test@example.com", "password": "wrongpassword"}'
 done
@@ -394,17 +1393,17 @@ done
 #### Test unauthorized access (401)
 ```bash
 # Access protected route without token
-curl -X GET http://localhost:5001/api/v1/auth/me
+curl -X GET http://localhost:5000/api/v1/auth/me
 ```
 
 #### Test token reuse detection (403)
 ```bash
 # 1. Refresh token once
-curl -X POST http://localhost:5001/api/v1/auth/refresh \
+curl -X POST http://localhost:5000/api/v1/auth/refresh \
   -b cookies.txt -c cookies_new.txt
 
 # 2. Try to use the old cookie again
-curl -X POST http://localhost:5001/api/v1/auth/refresh \
+curl -X POST http://localhost:5000/api/v1/auth/refresh \
   -b cookies.txt
 # Returns 403 TOKEN_REUSE_DETECTED
 ```
@@ -488,9 +1487,13 @@ All error responses follow a consistent format:
 | 401 | `TOKEN_EXPIRED` | Access token has expired |
 | 401 | `INVALID_TOKEN` | Malformed or invalid token |
 | 403 | `TOKEN_REUSE_DETECTED` | Security breach - token reused |
+| 403 | `FORBIDDEN` | User not authorized to access this resource |
 | 404 | `NOT_FOUND` | Resource not found |
 | 404 | `USER_NOT_FOUND` | User does not exist |
+| 404 | `TASK_NOT_FOUND` | Task does not exist |
 | 409 | `EMAIL_EXISTS` | Email already registered |
+| 409 | `CONFLICT` | Version mismatch - resource modified by another client |
+| 413 | `PAYLOAD_TOO_LARGE` | Request payload exceeds size limit |
 | 429 | `TOO_MANY_ATTEMPTS` | Rate limit exceeded |
 | 500 | `INTERNAL_ERROR` | Server error |
 
@@ -610,6 +1613,14 @@ All endpoints are prefixed with `/api/v1`. Future versions will use `/api/v2`, e
 
 ---
 
-**Last Updated:** January 12, 2026
+**Last Updated:** January 24, 2026
 **API Version:** 1.0
 **Author:** Samuel Olumide Oluwole
+
+**Features Added:**
+- Task Management API with CRUD operations
+- Tag-based task categorization
+- Advanced filtering, search, and pagination
+- Optimistic locking for conflict resolution
+- Bulk operations for efficient syncing
+- Offline sync support with clientId and version tracking

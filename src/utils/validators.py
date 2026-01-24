@@ -153,3 +153,179 @@ def validate_enum(value, allowed_values, field_name):
         raise ValueError(f"{field_name} must be one of: '{allowed_str}'")
 
     return value
+
+
+TASK_STATUSES = ('todo', 'in-progress', 'done')
+TASK_PRIORITIES = ('low', 'medium', 'high', 'urgent')
+
+def validate_task_title(title):
+    """
+    Docstring for validate_task_title
+    
+    :param title: Description
+    """
+    if not title:
+        raise ValueError("Title is required")
+    
+    if not isinstance(title, str):
+        raise ValueError("Title must be a string")
+    
+    title = title.strip()
+
+    if not title:
+        raise ValueError("Title cannot be empty or only whitespace")
+    
+    if len(title) > 255:
+        raise ValueError("title must be less than 255 characters")
+    
+    return title
+
+
+def validate_task_description(description):
+    """
+    Docstring for validate_task_description
+    
+    :param description: Description
+    """
+    if not description:
+        raise ValueError("Description is required")
+    
+    if not isinstance(description, str):
+        raise ValueError("Description must be a string")
+    
+    description = description.strip()
+
+    if not description:
+        raise ValueError("Description cannot be empty or only whitespace")
+    
+    if len(description) > 10000:
+        raise ValueError("Description must be less than 10000 characters")
+    
+    return description
+
+def validate_task_status(status):
+    """
+    Docstring for validate_task_status
+    
+    :param status: Description
+    """
+    if status is None:
+        return 'todo'
+    
+    return validate_enum(status, TASK_STATUSES, "Status")
+
+
+def validate_task_priority(priority):
+    """
+    Docstring for validate_task_priority
+    
+    :param priority: Description
+    """
+    if priority is None:
+        return 'medium'
+    
+    return validate_enum(priority, TASK_PRIORITIES, "Priority")
+
+def validate_due_date(due_date):
+    """
+    Docstring for validate_due_date
+    
+    :param due_date: Description
+    """
+    if due_date is None:
+        return None
+    
+    return validate_date(due_date,  "Due date")
+
+def validate_version(version):
+    """
+    Docstring for validate_version
+    
+    :param version: Description
+    """
+    if version is None:
+        raise ValueError("Version is required for updates")
+    
+    if not isinstance(version, int):
+        try:
+            version = int(version)
+        except (TypeError, ValueError):
+            raise ValueError("Version must be a positive integer")
+        
+    if version < 1:
+        raise ValueError("Version must be a positive integer")
+    
+    return version 
+
+def validate_client_id(client_id):
+    """
+    Docstring for validate_client_id
+    
+    :param client_id: Description
+    """
+    if not client_id:
+        raise ValueError("Client ID is required")
+    
+    if not isinstance(client_id, str):
+        raise ValueError("Client ID must be a string")
+    
+    client_id = client_id.strip()
+
+    if not client_id:
+        raise ValueError("Client ID cannot be empty")
+    
+    if len(client_id) > 100:
+        raise ValueError("Client ID must be less than 100 characters")
+    
+    return client_id
+
+def validate_tag_ids(tag_ids):
+    """
+    Docstring for validate_tag_ids
+    
+    :param tag_ids: Description
+    """
+    if tag_ids is None:
+        return []
+    
+    if not isinstance(tag_ids, list):
+        raise ValueError("Tags must be an array of UUIDs")
+    
+    if len(tag_ids) > 20:
+        raise ValueError("Maximum 20 tags allowed per task")
+    
+    uuid_pattern = re.compile(
+        r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+        re.IGNORECASE
+    )
+
+    validated_ids = []
+    for tag_id in tag_ids:
+        if not isinstance(tag_id, str):
+            raise ValueError("Each tag ID must be a string")
+        if not uuid_pattern.match(tag_id):
+            raise ValueError(f"Invalid tag ID format: {tag_id}")
+        validated_ids.append(tag_id)
+
+    return validated_ids
+    
+
+def validate_uuid(value, field_name="ID"):
+    """
+    Docstring for validate_uuid
+    
+    :param value: Description
+    :param field_name: Description
+    """
+    if not value:
+        raise ValueError(f"{field_name} is required")
+    
+    uuid_pattern = re.compile(
+        r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+        re.IGNORECASE
+    )
+
+    if not uuid_pattern.match(str(value)):
+        raise ValueError(f"Invalid {field_name} format")
+    
+    return str(value)

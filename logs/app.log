@@ -348,3 +348,375 @@ KeyError: 'refresh _token'
 [2026-01-12 13:11:39,142] INFO in app: Application started in development mode
 [2026-01-12 13:11:39,142] INFO in app: API version: 1.0.0
 [2026-01-12 13:11:39,142] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-16 13:43:12,102] INFO in database: Database initialized successfully
+[2026-01-16 13:43:12,104] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-16 13:43:12,105] INFO in app: Blueprints registerd successfully
+[2026-01-16 13:43:12,105] INFO in app: Application started in development mode
+[2026-01-16 13:43:12,105] INFO in app: API version: 1.0.0
+[2026-01-16 13:43:12,105] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-16 13:47:03,173] INFO in database: Database initialized successfully
+[2026-01-16 13:47:03,175] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-16 13:47:03,177] INFO in app: Blueprints registerd successfully
+[2026-01-16 13:47:03,177] INFO in app: Application started in development mode
+[2026-01-16 13:47:03,177] INFO in app: API version: 1.0.0
+[2026-01-16 13:47:03,177] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-16 14:12:46,534] INFO in database: Database initialized successfully
+[2026-01-16 14:12:46,535] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-16 14:12:46,537] INFO in app: Blueprints registerd successfully
+[2026-01-16 14:12:46,537] INFO in app: Application started in development mode
+[2026-01-16 14:12:46,537] INFO in app: API version: 1.0.0
+[2026-01-16 14:12:46,537] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-16 14:14:51,451] INFO in database: Database initialized successfully
+[2026-01-16 14:14:51,452] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-16 14:14:51,453] INFO in app: Blueprints registerd successfully
+[2026-01-16 14:14:51,453] INFO in app: Application started in development mode
+[2026-01-16 14:14:51,453] INFO in app: API version: 1.0.0
+[2026-01-16 14:14:51,453] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-16 14:14:53,943] INFO in database: Database initialized successfully
+[2026-01-16 14:14:53,943] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-16 14:14:53,944] INFO in app: Blueprints registerd successfully
+[2026-01-16 14:14:53,945] INFO in app: Application started in development mode
+[2026-01-16 14:14:53,945] INFO in app: API version: 1.0.0
+[2026-01-16 14:14:53,945] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-16 14:14:55,511] INFO in database: Database initialized successfully
+[2026-01-16 14:14:55,512] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-16 14:14:55,513] INFO in app: Blueprints registerd successfully
+[2026-01-16 14:14:55,514] INFO in app: Application started in development mode
+[2026-01-16 14:14:55,514] INFO in app: API version: 1.0.0
+[2026-01-16 14:14:55,514] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:32:38,939] INFO in database: Database initialized successfully
+[2026-01-24 16:32:38,940] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:32:38,942] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:32:38,942] INFO in app: Application started in development mode
+[2026-01-24 16:32:38,942] INFO in app: API version: 1.0.0
+[2026-01-24 16:32:38,942] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:32:46,110] INFO in database: Database initialized successfully
+[2026-01-24 16:32:46,111] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:32:46,113] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:32:46,113] INFO in app: Application started in development mode
+[2026-01-24 16:32:46,113] INFO in app: API version: 1.0.0
+[2026-01-24 16:32:46,113] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:33:42,669] INFO in database: Database initialized successfully
+[2026-01-24 16:33:42,670] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-24 16:33:42,672] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:33:42,672] INFO in app: Application started in development mode
+[2026-01-24 16:33:42,672] INFO in app: API version: 1.0.0
+[2026-01-24 16:33:42,672] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-24 16:33:43,332] INFO in database: Database initialized successfully
+[2026-01-24 16:33:43,333] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:33:43,335] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:33:43,335] INFO in app: Application started in development mode
+[2026-01-24 16:33:43,335] INFO in app: API version: 1.0.0
+[2026-01-24 16:33:43,335] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:37:08,004] ERROR in error_handlers: Unexpected error: can't multiply sequence by non-int of type 'builtin_function_or_method'
+Traceback (most recent call last):
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/middleware/auth.py", line 55, in decorated_function
+    return f(current_user=current_user, *args, **kwargs)
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/v1/routes/tasks.py", line 54, in get_tasks
+    result = TaskService.get_tasks(
+        user_id=user_id,
+    ...<12 lines>...
+        sort_order=sort_order
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/services/task_service.py", line 107, in get_tasks
+    page = max*(1, page)
+           ~~~^~~~~~~~~~
+TypeError: can't multiply sequence by non-int of type 'builtin_function_or_method'
+[2026-01-24 16:37:37,530] ERROR in error_handlers: Unexpected error: can't multiply sequence by non-int of type 'builtin_function_or_method'
+Traceback (most recent call last):
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/middleware/auth.py", line 55, in decorated_function
+    return f(current_user=current_user, *args, **kwargs)
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/v1/routes/tasks.py", line 54, in get_tasks
+    result = TaskService.get_tasks(
+        user_id=user_id,
+    ...<12 lines>...
+        sort_order=sort_order
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/services/task_service.py", line 107, in get_tasks
+    page = max*(1, page)
+           ~~~^~~~~~~~~~
+TypeError: can't multiply sequence by non-int of type 'builtin_function_or_method'
+[2026-01-24 16:45:59,439] INFO in database: Database initialized successfully
+[2026-01-24 16:45:59,440] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:45:59,443] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:45:59,443] INFO in app: Application started in development mode
+[2026-01-24 16:45:59,443] INFO in app: API version: 1.0.0
+[2026-01-24 16:45:59,443] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:46:01,633] ERROR in error_handlers: Unexpected error: (psycopg2.errors.UndefinedTable) relation "tasks" does not exist
+LINE 3: FROM tasks 
+             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT tasks.id AS tasks_id, tasks.user_id AS tasks_user_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.status AS tasks_status, tasks.priority AS tasks_priority, tasks.due_date AS tasks_due_date, tasks.created_at AS tasks_created_at, tasks.updated_at AS tasks_updated_at, tasks.is_deleted AS tasks_is_deleted, tasks.deleted_at AS tasks_deleted_at, tasks.version AS tasks_version, tasks.last_synced_at AS tasks_last_synced_at, tasks.client_id AS tasks_client_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s::UUID AND tasks.is_deleted = false) AS anon_1]
+[parameters: {'user_id_1': UUID('c7951d82-2815-4565-986b-d526779dca01')}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+Traceback (most recent call last):
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedTable: relation "tasks" does not exist
+LINE 3: FROM tasks 
+             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/middleware/auth.py", line 55, in decorated_function
+    return f(current_user=current_user, *args, **kwargs)
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/api/v1/routes/tasks.py", line 54, in get_tasks
+    result = TaskService.get_tasks(
+        user_id=user_id,
+    ...<12 lines>...
+        sort_order=sort_order
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/src/services/task_service.py", line 189, in get_tasks
+    total = query.count()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+    ret = self.one()
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+    return self._iter().one()  # type: ignore
+           ~~~~~~~~~~^^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 2857, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/touchandpay/Documents/PersonalDev/TaskManagementSoftware-Backend/.venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedTable) relation "tasks" does not exist
+LINE 3: FROM tasks 
+             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT tasks.id AS tasks_id, tasks.user_id AS tasks_user_id, tasks.title AS tasks_title, tasks.description AS tasks_description, tasks.status AS tasks_status, tasks.priority AS tasks_priority, tasks.due_date AS tasks_due_date, tasks.created_at AS tasks_created_at, tasks.updated_at AS tasks_updated_at, tasks.is_deleted AS tasks_is_deleted, tasks.deleted_at AS tasks_deleted_at, tasks.version AS tasks_version, tasks.last_synced_at AS tasks_last_synced_at, tasks.client_id AS tasks_client_id 
+FROM tasks 
+WHERE tasks.user_id = %(user_id_1)s::UUID AND tasks.is_deleted = false) AS anon_1]
+[parameters: {'user_id_1': UUID('c7951d82-2815-4565-986b-d526779dca01')}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2026-01-24 16:54:38,487] INFO in database: Database initialized successfully
+[2026-01-24 16:54:38,488] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:54:38,490] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:54:38,490] INFO in app: Application started in development mode
+[2026-01-24 16:54:38,490] INFO in app: API version: 1.0.0
+[2026-01-24 16:54:38,490] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:55:28,491] INFO in database: Database initialized successfully
+[2026-01-24 16:55:28,493] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:55:28,495] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:55:28,495] INFO in app: Application started in development mode
+[2026-01-24 16:55:28,495] INFO in app: API version: 1.0.0
+[2026-01-24 16:55:28,495] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:55:51,710] INFO in database: Database initialized successfully
+[2026-01-24 16:55:51,710] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 16:55:51,713] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:55:51,713] INFO in app: Application started in development mode
+[2026-01-24 16:55:51,713] INFO in app: API version: 1.0.0
+[2026-01-24 16:55:51,713] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 16:56:40,241] INFO in database: Database initialized successfully
+[2026-01-24 16:56:40,243] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-24 16:56:40,245] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:56:40,245] INFO in app: Application started in development mode
+[2026-01-24 16:56:40,245] INFO in app: API version: 1.0.0
+[2026-01-24 16:56:40,245] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-24 16:57:15,347] INFO in database: Database initialized successfully
+[2026-01-24 16:57:15,348] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-24 16:57:15,351] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:57:15,351] INFO in app: Application started in development mode
+[2026-01-24 16:57:15,351] INFO in app: API version: 1.0.0
+[2026-01-24 16:57:15,351] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-24 16:57:35,559] INFO in database: Database initialized successfully
+[2026-01-24 16:57:35,560] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-24 16:57:35,562] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:57:35,562] INFO in app: Application started in development mode
+[2026-01-24 16:57:35,562] INFO in app: API version: 1.0.0
+[2026-01-24 16:57:35,562] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-24 16:57:48,032] INFO in database: Database initialized successfully
+[2026-01-24 16:57:48,033] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-24 16:57:48,035] INFO in app: Blueprints registerd successfully
+[2026-01-24 16:57:48,035] INFO in app: Application started in development mode
+[2026-01-24 16:57:48,035] INFO in app: API version: 1.0.0
+[2026-01-24 16:57:48,035] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-24 17:17:49,883] INFO in database: Database initialized successfully
+[2026-01-24 17:17:49,885] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 17:17:49,887] INFO in app: Blueprints registerd successfully
+[2026-01-24 17:17:49,887] INFO in app: Application started in development mode
+[2026-01-24 17:17:49,887] INFO in app: API version: 1.0.0
+[2026-01-24 17:17:49,887] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:14:19,135] INFO in database: Database initialized successfully
+[2026-01-24 22:14:19,136] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:14:19,139] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:14:19,139] INFO in app: Application started in development mode
+[2026-01-24 22:14:19,139] INFO in app: API version: 1.0.0
+[2026-01-24 22:14:19,139] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:31:22,298] INFO in database: Database initialized successfully
+[2026-01-24 22:31:22,300] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:31:22,303] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:31:22,303] INFO in app: Application started in development mode
+[2026-01-24 22:31:22,303] INFO in app: API version: 1.0.0
+[2026-01-24 22:31:22,303] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:31:25,768] INFO in database: Database initialized successfully
+[2026-01-24 22:31:25,768] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:31:25,771] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:31:25,771] INFO in app: Application started in development mode
+[2026-01-24 22:31:25,771] INFO in app: API version: 1.0.0
+[2026-01-24 22:31:25,771] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:32:33,444] INFO in database: Database initialized successfully
+[2026-01-24 22:32:33,445] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:32:33,448] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:32:33,448] INFO in app: Application started in development mode
+[2026-01-24 22:32:33,448] INFO in app: API version: 1.0.0
+[2026-01-24 22:32:33,448] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:33:16,832] INFO in database: Database initialized successfully
+[2026-01-24 22:33:16,833] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:33:16,835] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:33:16,835] INFO in app: Application started in development mode
+[2026-01-24 22:33:16,835] INFO in app: API version: 1.0.0
+[2026-01-24 22:33:16,835] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:34:49,878] INFO in database: Database initialized successfully
+[2026-01-24 22:34:49,879] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-01-24 22:34:49,881] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:34:49,881] INFO in app: Application started in development mode
+[2026-01-24 22:34:49,881] INFO in app: API version: 1.0.0
+[2026-01-24 22:34:49,881] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-01-24 22:34:50,248] INFO in database: Database initialized successfully
+[2026-01-24 22:34:50,249] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:34:50,251] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:34:50,251] INFO in app: Application started in development mode
+[2026-01-24 22:34:50,251] INFO in app: API version: 1.0.0
+[2026-01-24 22:34:50,251] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:34:55,379] INFO in database: Database initialized successfully
+[2026-01-24 22:34:55,380] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:34:55,383] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:34:55,383] INFO in app: Application started in development mode
+[2026-01-24 22:34:55,383] INFO in app: API version: 1.0.0
+[2026-01-24 22:34:55,383] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:36:14,991] INFO in database: Database initialized successfully
+[2026-01-24 22:36:14,992] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:36:14,994] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:36:14,994] INFO in app: Application started in development mode
+[2026-01-24 22:36:14,994] INFO in app: API version: 1.0.0
+[2026-01-24 22:36:14,994] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:37:03,466] INFO in database: Database initialized successfully
+[2026-01-24 22:37:03,468] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:37:03,471] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:37:03,472] INFO in app: Application started in development mode
+[2026-01-24 22:37:03,472] INFO in app: API version: 1.0.0
+[2026-01-24 22:37:03,472] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:37:20,244] INFO in database: Database initialized successfully
+[2026-01-24 22:37:20,245] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:37:20,247] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:37:20,248] INFO in app: Application started in development mode
+[2026-01-24 22:37:20,248] INFO in app: API version: 1.0.0
+[2026-01-24 22:37:20,248] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:37:53,402] INFO in database: Database initialized successfully
+[2026-01-24 22:37:53,403] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:37:53,410] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:37:53,411] INFO in app: Application started in development mode
+[2026-01-24 22:37:53,411] INFO in app: API version: 1.0.0
+[2026-01-24 22:37:53,411] INFO in app: Database: localhost:5432/tms_dev
+[2026-01-24 22:46:20,462] INFO in database: Database initialized successfully
+[2026-01-24 22:46:20,463] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-01-24 22:46:20,465] INFO in app: Blueprints registerd successfully
+[2026-01-24 22:46:20,465] INFO in app: Application started in development mode
+[2026-01-24 22:46:20,466] INFO in app: API version: 1.0.0
+[2026-01-24 22:46:20,466] INFO in app: Database: localhost:5432/tms_dev
