@@ -313,13 +313,13 @@ def validate_tag_ids(tag_ids):
 def validate_uuid(value, field_name="ID"):
     """
     Docstring for validate_uuid
-    
+
     :param value: Description
     :param field_name: Description
     """
     if not value:
         raise ValueError(f"{field_name} is required")
-    
+
     uuid_pattern = re.compile(
         r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
         re.IGNORECASE
@@ -327,5 +327,54 @@ def validate_uuid(value, field_name="ID"):
 
     if not uuid_pattern.match(str(value)):
         raise ValueError(f"Invalid {field_name} format")
-    
+
     return str(value)
+
+
+def validate_tag_name(name):
+    """
+    Validate tag name
+
+    :param name: Tag name to validate
+    :return: Trimmed tag name
+    :raises ValueError: If validation fails
+    """
+    if not name:
+        raise ValueError("Tag name is required")
+
+    if not isinstance(name, str):
+        raise ValueError("Tag name must be a string")
+
+    name = name.strip()
+
+    if not name:
+        raise ValueError("Tag name cannot be empty or only whitespace")
+
+    if len(name) > 50:
+        raise ValueError("Tag name must be less than 50 characters")
+
+    return name
+
+
+def validate_tag_color(color):
+    """
+    Validate hex color format
+
+    :param color: Hex color code (optional)
+    :return: Uppercase hex string (e.g., '#FF5733') or default
+    :raises ValueError: If format is invalid
+    """
+    # Return default if not provided
+    if color is None or color == '':
+        return '#808080'
+
+    if not isinstance(color, str):
+        raise ValueError("Color must be a string")
+
+    # Validate hex color format
+    hex_pattern = re.compile(r'^#[0-9A-Fa-f]{6}$')
+
+    if not hex_pattern.match(color):
+        raise ValueError("Color must be in hex format (#RRGGBB)")
+
+    return color.upper()

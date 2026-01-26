@@ -6,6 +6,7 @@
 - [Authentication](#authentication)
 - [API Endpoints](#api-endpoints)
 - [Task Management](#task-management)
+- [Tag Management](#tag-management)
 - [Data Models](#data-models)
 - [Advanced Features](#advanced-features)
 - [Testing Guide](#testing-guide)
@@ -941,6 +942,368 @@ curl -X POST http://localhost:5000/api/v1/tasks/bulk \
 
 ---
 
+## Tag Management
+
+The Tag Management API provides endpoints for creating and managing tags used to categorize tasks. Tags are color-coded labels with unique names per user.
+
+**Key Features:**
+- **CRUD Operations**: Create, read, update, and delete tags
+- **Unique Names**: Each user can have only one tag with a given name
+- **Color Coding**: Customize tags with hex colors (default: #808080)
+- **Pagination & Search**: Efficiently browse and search tags
+- **Case-Insensitive Search**: Find tags by name regardless of case
+- **Cascade Delete**: Removing a tag automatically removes it from all tasks
+
+All tag endpoints require authentication via Bearer token.
+
+---
+
+### GET /api/v1/tags
+
+List all tags for the authenticated user with optional search and pagination.
+
+**Authentication:** Required (Bearer token)
+
+**Query Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `page` | integer | No | 1 | Page number for pagination |
+| `limit` | integer | No | 50 | Items per page (min: 1, max: 100) |
+| `search` | string | No | - | Search by tag name (case-insensitive) |
+| `sortBy` | string | No | "name" | Sort field: `name`, `createdAt`, `updatedAt` |
+| `sortOrder` | string | No | "asc" | Sort direction: `asc` or `desc` |
+
+**Request:**
+```bash
+# Get all tags (default sorting: alphabetical)
+curl -X GET http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer <access_token>"
+
+# Search tags with pagination
+curl -X GET "http://localhost:5000/api/v1/tags?search=work&page=1&limit=20" \
+  -H "Authorization: Bearer <access_token>"
+
+# Sort by creation date (newest first)
+curl -X GET "http://localhost:5000/api/v1/tags?sortBy=createdAt&sortOrder=desc" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK**
+```json
+{
+  "tags": [
+    {
+      "id": "650e8400-e29b-41d4-a716-446655440001",
+      "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+      "name": "Work",
+      "color": "#FF5733",
+      "createdAt": "2026-01-24T10:00:00Z",
+      "updatedAt": "2026-01-24T10:00:00Z"
+    },
+    {
+      "id": "650e8400-e29b-41d4-a716-446655440002",
+      "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+      "name": "Personal",
+      "color": "#808080",
+      "createdAt": "2026-01-24T10:05:00Z",
+      "updatedAt": "2026-01-24T10:05:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 50,
+    "total": 2,
+    "totalPages": 1,
+    "hasMore": false
+  }
+}
+```
+
+**Error Responses:**
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
+### GET /api/v1/tags/<tag_id>
+
+Get a specific tag by ID.
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tag_id` | UUID | The ID of the tag to retrieve |
+
+**Request:**
+```bash
+curl -X GET http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-446655440001 \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK**
+```json
+{
+  "tag": {
+    "id": "650e8400-e29b-41d4-a716-446655440001",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "name": "Work",
+    "color": "#FF5733",
+    "createdAt": "2026-01-24T10:00:00Z",
+    "updatedAt": "2026-01-24T10:00:00Z"
+  }
+}
+```
+
+**Error Responses:**
+- `404 Not Found` (TAG_NOT_FOUND): Tag does not exist
+- `403 Forbidden`: Not authorized to access this tag
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
+### POST /api/v1/tags
+
+Create a new tag for the authenticated user.
+
+**Authentication:** Required
+
+**Request:**
+```bash
+# Create tag with custom color
+curl -X POST http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Work",
+    "color": "#FF5733"
+  }'
+
+# Create tag with default color
+curl -X POST http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Personal"
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "name": "Work",
+  "color": "#FF5733"
+}
+```
+
+**Validation Rules:**
+| Field | Type | Required | Constraints |
+|-------|------|----------|-------------|
+| `name` | string | Yes | 1-50 characters after trimming, unique per user |
+| `color` | string | No | Hex format #RRGGBB (e.g., #FF5733), default #808080 |
+
+**Response: 201 Created**
+```json
+{
+  "tag": {
+    "id": "650e8400-e29b-41d4-a716-446655440001",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "name": "Work",
+    "color": "#FF5733",
+    "createdAt": "2026-01-24T10:00:00Z",
+    "updatedAt": "2026-01-24T10:00:00Z"
+  }
+}
+```
+
+**Error Responses:**
+- `400 Bad Request` (VALIDATION_ERROR): Invalid input data
+  ```json
+  {
+    "error": "VALIDATION_ERROR",
+    "message": "Invalid Input data",
+    "details": {
+      "fields": {
+        "name": "Tag name must be less than 50 characters",
+        "color": "Color must be in hex format (#RRGGBB)"
+      }
+    },
+    "timestamp": "2026-01-24T10:00:00Z"
+  }
+  ```
+- `409 Conflict` (TAG_NAME_EXISTS): Tag name already exists
+  ```json
+  {
+    "error": "TAG_NAME_EXISTS",
+    "message": "A tag with this name already exists",
+    "timestamp": "2026-01-24T10:00:00Z"
+  }
+  ```
+- `400 Bad Request` (INVALID_REQUEST): Request body is required
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
+### PUT /api/v1/tags/<tag_id>
+
+Perform a full update of a tag. Both name and color must be provided.
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tag_id` | UUID | The ID of the tag to update |
+
+**Request:**
+```bash
+curl -X PUT http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-446655440001 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Work Projects",
+    "color": "#00FF00"
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "name": "Work Projects",
+  "color": "#00FF00"
+}
+```
+
+**Note:** Both `name` and `color` are required for PUT requests.
+
+**Response: 200 OK**
+```json
+{
+  "tag": {
+    "id": "650e8400-e29b-41d4-a716-446655440001",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "name": "Work Projects",
+    "color": "#00FF00",
+    "createdAt": "2026-01-24T10:00:00Z",
+    "updatedAt": "2026-01-24T10:15:00Z"
+  }
+}
+```
+
+**Error Responses:**
+- `404 Not Found` (TAG_NOT_FOUND): Tag does not exist
+- `403 Forbidden`: Not authorized to access this tag
+- `409 Conflict` (TAG_NAME_EXISTS): Updated name conflicts with existing tag
+- `400 Bad Request` (VALIDATION_ERROR): Invalid input data or missing required fields
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
+### PATCH /api/v1/tags/<tag_id>
+
+Perform a partial update of a tag. Only modified fields need to be provided.
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tag_id` | UUID | The ID of the tag to update |
+
+**Request:**
+```bash
+# Update only the color
+curl -X PATCH http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-446655440001 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "color": "#0000FF"
+  }'
+
+# Update only the name
+curl -X PATCH http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-446655440001 \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Work - Updated"
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "color": "#0000FF"
+}
+```
+
+**Note:** Provide only the fields you want to update. At least one field must be present.
+
+**Response: 200 OK**
+```json
+{
+  "tag": {
+    "id": "650e8400-e29b-41d4-a716-446655440001",
+    "userId": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "name": "Work Projects",
+    "color": "#0000FF",
+    "createdAt": "2026-01-24T10:00:00Z",
+    "updatedAt": "2026-01-24T10:20:00Z"
+  }
+}
+```
+
+**Error Responses:**
+- `404 Not Found` (TAG_NOT_FOUND): Tag does not exist
+- `403 Forbidden`: Not authorized to access this tag
+- `409 Conflict` (TAG_NAME_EXISTS): Updated name conflicts with existing tag
+- `400 Bad Request` (VALIDATION_ERROR): Invalid input data
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
+### DELETE /api/v1/tags/<tag_id>
+
+Delete a tag permanently. This will automatically remove the tag from all tasks (cascade delete).
+
+**Authentication:** Required
+
+**Path Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `tag_id` | UUID | The ID of the tag to delete |
+
+**Request:**
+```bash
+curl -X DELETE http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-446655440001 \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK**
+```json
+{
+  "success": true,
+  "message": "Tag deleted successfully",
+  "deletedAt": "2026-01-24T10:25:00Z"
+}
+```
+
+**Note:** Deleting a tag automatically removes it from all tasks that use it. This is handled by database cascade delete on the `task_tags` join table.
+
+**Error Responses:**
+- `404 Not Found` (TAG_NOT_FOUND): Tag does not exist
+  ```json
+  {
+    "error": "TAG_NOT_FOUND",
+    "message": "Tag not found: 650e8400-e29b-41d4-a716-446655440001",
+    "timestamp": "2026-01-24T10:00:00Z"
+  }
+  ```
+- `403 Forbidden`: Not authorized to access this tag
+- `401 Unauthorized`: Missing or invalid access token
+
+---
+
 ## Data Models
 
 ### Task Model
@@ -1365,6 +1728,101 @@ curl -X POST http://localhost:5000/api/v1/tasks/bulk \
 
 ---
 
+### Complete Tag Management Workflow
+
+This example demonstrates creating and managing tags for task organization.
+
+**1. Create tags for organization**
+```bash
+# Create Work tag with custom color
+curl -X POST http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Work", "color": "#FF5733"}'
+
+# Create Personal tag with default color
+curl -X POST http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Personal"}'
+
+# Create Urgent tag
+curl -X POST http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Urgent", "color": "#FF0000"}'
+
+# Save tag IDs from responses
+export WORK_TAG_ID="<tag_id_from_response>"
+export PERSONAL_TAG_ID="<tag_id_from_response>"
+export URGENT_TAG_ID="<tag_id_from_response>"
+```
+
+**2. List all tags**
+```bash
+curl -X GET http://localhost:5000/api/v1/tags \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**3. Search for specific tags**
+```bash
+# Search for tags containing "work" (case-insensitive)
+curl -X GET "http://localhost:5000/api/v1/tags?search=work" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**4. Get a specific tag**
+```bash
+curl -X GET http://localhost:5000/api/v1/tags/$WORK_TAG_ID \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**5. Update tag color**
+```bash
+# Change Work tag color to green
+curl -X PATCH http://localhost:5000/api/v1/tags/$WORK_TAG_ID \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"color": "#00FF00"}'
+```
+
+**6. Update tag name**
+```bash
+# Rename Personal to Home
+curl -X PATCH http://localhost:5000/api/v1/tags/$PERSONAL_TAG_ID \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Home"}'
+```
+
+**7. Use tags with tasks**
+```bash
+# Create task with multiple tags
+curl -X POST http://localhost:5000/api/v1/tasks \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Prepare quarterly report",
+    "description": "Compile Q4 metrics and analysis",
+    "priority": "high",
+    "tags": ["'"$WORK_TAG_ID"'", "'"$URGENT_TAG_ID"'"],
+    "clientId": "web-app-123"
+  }'
+
+# Filter tasks by tag
+curl -X GET "http://localhost:5000/api/v1/tasks?tags=$WORK_TAG_ID" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**8. Delete a tag**
+```bash
+# Delete the Urgent tag (automatically removes from all tasks)
+curl -X DELETE http://localhost:5000/api/v1/tags/$URGENT_TAG_ID \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+---
+
 ### Testing Error Scenarios
 
 #### Test validation errors (400)
@@ -1491,7 +1949,9 @@ All error responses follow a consistent format:
 | 404 | `NOT_FOUND` | Resource not found |
 | 404 | `USER_NOT_FOUND` | User does not exist |
 | 404 | `TASK_NOT_FOUND` | Task does not exist |
+| 404 | `TAG_NOT_FOUND` | Tag does not exist |
 | 409 | `EMAIL_EXISTS` | Email already registered |
+| 409 | `TAG_NAME_EXISTS` | Tag name already exists for this user |
 | 409 | `CONFLICT` | Version mismatch - resource modified by another client |
 | 413 | `PAYLOAD_TOO_LARGE` | Request payload exceeds size limit |
 | 429 | `TOO_MANY_ATTEMPTS` | Rate limit exceeded |
