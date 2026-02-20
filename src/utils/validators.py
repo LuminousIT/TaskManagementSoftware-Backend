@@ -378,3 +378,184 @@ def validate_tag_color(color):
         raise ValueError("Color must be in hex format (#RRGGBB)")
 
     return color.upper()
+
+
+# =============================================================================
+# Sync Validators
+# =============================================================================
+
+SYNC_OPERATION_TYPES = ('create', 'update', 'delete')
+SYNC_ENTITY_TYPES = ('task', 'tag')
+SYNC_RESOLUTION_STRATEGIES = ('use-local', 'use-remote', 'merge')
+
+
+def validate_sync_operations(operations):
+    """
+    Validate operations array for sync push.
+
+    :param operations: List of sync operations
+    :return: Validated operations list
+    :raises ValueError: If validation fails
+    """
+    if not operations:
+        raise ValueError("Operations array is required")
+
+    if not isinstance(operations, list):
+        raise ValueError("Operations must be an array")
+
+    if len(operations) > 100:
+        raise ValueError("Maximum 100 operations per request")
+
+    if len(operations) == 0:
+        raise ValueError("Operations array cannot be empty")
+
+    return operations
+
+
+def validate_operation_type(op_type):
+    """
+    Validate sync operation type.
+
+    :param op_type: Operation type to validate
+    :return: Validated operation type
+    :raises ValueError: If not a valid operation type
+    """
+    if not op_type:
+        raise ValueError("Operation type is required")
+
+    if op_type not in SYNC_OPERATION_TYPES:
+        allowed_str = "', '".join(SYNC_OPERATION_TYPES)
+        raise ValueError(f"Operation type must be one of: '{allowed_str}'")
+
+    return op_type
+
+
+def validate_entity_type(entity_type):
+    """
+    Validate entity type for sync operations.
+
+    :param entity_type: Entity type to validate ('task' or 'tag')
+    :return: Validated entity type
+    :raises ValueError: If not a valid entity type
+    """
+    if not entity_type:
+        raise ValueError("Entity type is required")
+
+    if entity_type not in SYNC_ENTITY_TYPES:
+        allowed_str = "', '".join(SYNC_ENTITY_TYPES)
+        raise ValueError(f"Entity type must be one of: '{allowed_str}'")
+
+    return entity_type
+
+
+def validate_resolution_strategy(resolution):
+    """
+    Validate conflict resolution strategy.
+
+    :param resolution: Resolution strategy to validate
+    :return: Validated resolution strategy
+    :raises ValueError: If not a valid strategy
+    """
+    if not resolution:
+        raise ValueError("Resolution strategy is required")
+
+    if resolution not in SYNC_RESOLUTION_STRATEGIES:
+        allowed_str = "', '".join(SYNC_RESOLUTION_STRATEGIES)
+        raise ValueError(f"Resolution must be one of: '{allowed_str}'")
+
+    return resolution
+
+
+def validate_iso_timestamp(timestamp_str, field_name="Timestamp"):
+    """
+    Validate and parse ISO8601 timestamp.
+
+    :param timestamp_str: ISO8601 timestamp string (e.g., '2024-01-20T10:00:00Z')
+    :param field_name: Field name for error messages
+    :return: datetime object or None if not provided
+    :raises ValueError: If format is invalid
+    """
+    if not timestamp_str:
+        return None
+
+    if not isinstance(timestamp_str, str):
+        raise ValueError(f"{field_name} must be a string")
+
+    try:
+        # Handle 'Z' suffix and various timezone formats
+        timestamp_str = timestamp_str.replace('Z', '+00:00')
+        return datetime.fromisoformat(timestamp_str)
+    except ValueError:
+        raise ValueError(f"{field_name} must be a valid ISO8601 timestamp")
+
+
+def validate_operation_id(operation_id):
+    """
+    Validate sync operation ID for idempotency.
+
+    :param operation_id: Client-provided unique operation ID
+    :return: Validated operation ID
+    :raises ValueError: If validation fails
+    """
+    if not operation_id:
+        raise ValueError("Operation ID is required")
+
+    if not isinstance(operation_id, str):
+        raise ValueError("Operation ID must be a string")
+
+    operation_id = operation_id.strip()
+
+    if not operation_id:
+        raise ValueError("Operation ID cannot be empty")
+
+    if len(operation_id) > 100:
+        raise ValueError("Operation ID must be less than 100 characters")
+
+    return operation_id
+
+
+def validate_temp_id(temp_id):
+    """
+    Validate temporary ID for create operations.
+
+    :param temp_id: Client-provided temporary ID for new entities
+    :return: Validated temp ID or None
+    :raises ValueError: If validation fails
+    """
+    if not temp_id:
+        return None
+
+    if not isinstance(temp_id, str):
+        raise ValueError("Temp ID must be a string")
+
+    temp_id = temp_id.strip()
+
+    if len(temp_id) > 100:
+        raise ValueError("Temp ID must be less than 100 characters")
+
+    return temp_id
+
+
+def validate_sync_pull_limit(limit):
+    """
+    Validate limit parameter for sync pull.
+
+    :param limit: Number of changes to return
+    :return: Validated limit (default 100, max 500)
+    :raises ValueError: If invalid
+    """
+    if limit is None:
+        return 100
+
+    try:
+        limit = int(limit)
+    except (TypeError, ValueError):
+        raise ValueError("Limit must be a positive integer")
+
+    if limit < 1:
+        raise ValueError("Limit must be at least 1")
+
+    if limit > 500:
+        raise ValueError("Limit cannot exceed 500")
+
+    return limit

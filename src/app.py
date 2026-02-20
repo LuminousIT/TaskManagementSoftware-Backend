@@ -88,7 +88,8 @@ def setup_cors(app):
     CORS(
         app,
         resources={r"/api/*": {
-            "origins": app.config["CORS_ORIGINS"],
+            # "origins": app.config["CORS_ORIGINS"],
+            "origins": "*",
             "methods":  ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization"],
             "expose_headers": ["Content-Type", "Authorization"],

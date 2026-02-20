@@ -290,7 +290,10 @@ def register_routes(bp):
         """
 
         user_id = current_user['sub']
+        # print(f"Delete task request received for task_id: {task_id}, user_id: {user_id}")  # Debug log
         data = request.get_json()
+        # print(f"2: Delete task request received for task_id: {task_id}, user_id: {user_id}")  # Debug log
+       
         try:
             version = int(data.get("version", 0))
         except ValueError as e:
@@ -299,7 +302,9 @@ def register_routes(bp):
                 "Version must be a positive integer",
                 status_code=400
             )
-
+        
+        # print(f"3: Delete task request received for task_id: {task_id}, user_id: {user_id}")  # Debug log
+       
         permanent = request.args.get("permanent", "").lower() == "true"
 
         try:
@@ -383,7 +388,7 @@ def register_routes(bp):
             return validation_error_response(e.field_errors)
 
         except TaskServiceError as e:
-            if e.code == "PALOAD_TOO_LARGE":
+            if e.code == "PAYLOAD_TOO_LARGE":
                 return error_response(
                     e.code,
                     e.message,

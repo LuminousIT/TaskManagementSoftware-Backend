@@ -7,6 +7,7 @@
 - [API Endpoints](#api-endpoints)
 - [Task Management](#task-management)
 - [Tag Management](#tag-management)
+- [Sync API](#sync-api)
 - [Data Models](#data-models)
 - [Advanced Features](#advanced-features)
 - [Testing Guide](#testing-guide)
@@ -32,7 +33,7 @@ This is a RESTful API for a Task Management System built with Flask. The API use
 
 **Tech Stack:**
 - Flask 3.1.2
-- PostgreSQL (SQLAlchemy 2.0.25)
+- PostgreSQL (SQLAlchemy 2.0.45)
 - JWT Authentication (PyJWT 2.9.0)
 - Bcrypt Password Hashing
 
@@ -143,7 +144,10 @@ curl http://localhost:5000/api/v1/health
 **Response: 200 OK**
 ```json
 {
-  "status": "healthy"
+  "status": "healthy",
+  "version": "1.0",
+  "timestamp": "2026-01-24T10:30:00Z",
+  "environment": "development"
 }
 ```
 
@@ -623,7 +627,7 @@ curl -X PUT http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440
 
 **Note:** The `version` field is required for optimistic locking. It must match the current task version.
 
-**Response: 200 OK** (Success)
+**Response: 200 OK** (Success - no conflict)
 ```json
 {
   "task": {
@@ -645,6 +649,38 @@ curl -X PUT http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440
   },
   "conflict": {
     "hasConflict": false
+  }
+}
+```
+
+**Response: 200 OK** (Version mismatch - conflict detected)
+
+When the provided `version` doesn't match the server's current version, the response includes the full conflict details instead of raising an error. This allows clients to inspect both versions and decide how to resolve.
+
+```json
+{
+  "task": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Server's current title",
+    "status": "in-progress",
+    "version": 3,
+    "...": "...full task object..."
+  },
+  "conflict": {
+    "hasConflict": true,
+    "serverVersion": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Server's current title",
+      "status": "in-progress",
+      "version": 3,
+      "...": "...full task object..."
+    },
+    "clientVersion": {
+      "title": "Client's attempted title",
+      "status": "done",
+      "version": 1
+    },
+    "message": "Task modified by another client"
   }
 }
 ```
@@ -735,18 +771,26 @@ Delete a task (soft delete by default, or permanent delete with `permanent=true`
 **Query Parameters:**
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `version` | integer | Yes | - | Current version of the task (for optimistic locking) |
 | `permanent` | boolean | No | false | If true, permanently delete; otherwise soft delete |
+
+**Request Body:**
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `version` | integer | Yes | Current version of the task (for optimistic locking) |
 
 **Request:**
 ```bash
 # Soft delete (default)
-curl -X DELETE "http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000?version=3" \
-  -H "Authorization: Bearer <access_token>"
+curl -X DELETE "http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000" \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"version": 3}'
 
 # Permanent delete
-curl -X DELETE "http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000?version=3&permanent=true" \
-  -H "Authorization: Bearer <access_token>"
+curl -X DELETE "http://localhost:5000/api/v1/tasks/550e8400-e29b-41d4-a716-446655440000?permanent=true" \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"version": 3}'
 ```
 
 **Response: 200 OK** (Soft Delete)
@@ -999,7 +1043,12 @@ curl -X GET "http://localhost:5000/api/v1/tags?sortBy=createdAt&sortOrder=desc" 
       "name": "Work",
       "color": "#FF5733",
       "createdAt": "2026-01-24T10:00:00Z",
-      "updatedAt": "2026-01-24T10:00:00Z"
+      "updatedAt": "2026-01-24T10:00:00Z",
+      "version": 1,
+      "lastSyncedAt": null,
+      "clientId": null,
+      "isDeleted": false,
+      "deletedAt": null
     },
     {
       "id": "650e8400-e29b-41d4-a716-446655440002",
@@ -1007,7 +1056,12 @@ curl -X GET "http://localhost:5000/api/v1/tags?sortBy=createdAt&sortOrder=desc" 
       "name": "Personal",
       "color": "#808080",
       "createdAt": "2026-01-24T10:05:00Z",
-      "updatedAt": "2026-01-24T10:05:00Z"
+      "updatedAt": "2026-01-24T10:05:00Z",
+      "version": 1,
+      "lastSyncedAt": null,
+      "clientId": null,
+      "isDeleted": false,
+      "deletedAt": null
     }
   ],
   "pagination": {
@@ -1051,7 +1105,12 @@ curl -X GET http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-4466554400
     "name": "Work",
     "color": "#FF5733",
     "createdAt": "2026-01-24T10:00:00Z",
-    "updatedAt": "2026-01-24T10:00:00Z"
+    "updatedAt": "2026-01-24T10:00:00Z",
+    "version": 1,
+    "lastSyncedAt": null,
+    "clientId": null,
+    "isDeleted": false,
+    "deletedAt": null
   }
 }
 ```
@@ -1112,7 +1171,12 @@ curl -X POST http://localhost:5000/api/v1/tags \
     "name": "Work",
     "color": "#FF5733",
     "createdAt": "2026-01-24T10:00:00Z",
-    "updatedAt": "2026-01-24T10:00:00Z"
+    "updatedAt": "2026-01-24T10:00:00Z",
+    "version": 1,
+    "lastSyncedAt": null,
+    "clientId": null,
+    "isDeleted": false,
+    "deletedAt": null
   }
 }
 ```
@@ -1186,7 +1250,12 @@ curl -X PUT http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-4466554400
     "name": "Work Projects",
     "color": "#00FF00",
     "createdAt": "2026-01-24T10:00:00Z",
-    "updatedAt": "2026-01-24T10:15:00Z"
+    "updatedAt": "2026-01-24T10:15:00Z",
+    "version": 2,
+    "lastSyncedAt": null,
+    "clientId": null,
+    "isDeleted": false,
+    "deletedAt": null
   }
 }
 ```
@@ -1248,7 +1317,12 @@ curl -X PATCH http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-44665544
     "name": "Work Projects",
     "color": "#0000FF",
     "createdAt": "2026-01-24T10:00:00Z",
-    "updatedAt": "2026-01-24T10:20:00Z"
+    "updatedAt": "2026-01-24T10:20:00Z",
+    "version": 3,
+    "lastSyncedAt": null,
+    "clientId": null,
+    "isDeleted": false,
+    "deletedAt": null
   }
 }
 ```
@@ -1304,6 +1378,588 @@ curl -X DELETE http://localhost:5000/api/v1/tags/650e8400-e29b-41d4-a716-4466554
 
 ---
 
+## Sync API
+
+The Sync API provides endpoints for offline-first synchronization, enabling clients to work offline and sync changes when connectivity is restored.
+
+**Key Features:**
+- **Push Operations**: Upload local changes (create/update/delete) to the server
+- **Pull Changes**: Download changes from the server since last sync
+- **Conflict Detection**: Optimistic locking with version-based conflict detection
+- **Conflict Resolution**: Manual resolution strategies (use-local, use-remote, merge)
+- **Idempotency**: Operation IDs prevent duplicate processing on retries
+- **Client Exclusion**: Pull excludes changes made by the requesting client
+
+All sync endpoints require authentication via Bearer token.
+
+---
+
+### POST /api/v1/sync/push
+
+Upload local changes (batch operations) to the server.
+
+**Authentication:** Required (Bearer token)
+
+**Request:**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/push \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "operations": [
+      {
+        "id": "op-uuid-1",
+        "type": "create",
+        "entity": "task",
+        "tempId": "temp-123",
+        "payload": {
+          "title": "New Task",
+          "description": "Task description",
+          "status": "todo",
+          "priority": "medium"
+        }
+      },
+      {
+        "id": "op-uuid-2",
+        "type": "update",
+        "entity": "task",
+        "entityId": "550e8400-e29b-41d4-a716-446655440000",
+        "version": 2,
+        "payload": {
+          "status": "done"
+        }
+      },
+      {
+        "id": "op-uuid-3",
+        "type": "delete",
+        "entity": "tag",
+        "entityId": "650e8400-e29b-41d4-a716-446655440001",
+        "version": 1
+      }
+    ]
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "clientId": "mobile-app-456",
+  "operations": [
+    {
+      "id": "op-uuid-1",
+      "type": "create",
+      "entity": "task",
+      "tempId": "temp-123",
+      "payload": {
+        "title": "Task Title",
+        "description": "Description",
+        "status": "todo",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "op-uuid-2",
+      "type": "update",
+      "entity": "task",
+      "entityId": "550e8400-e29b-41d4-a716-446655440000",
+      "version": 2,
+      "payload": {
+        "status": "done"
+      }
+    },
+    {
+      "id": "op-uuid-3",
+      "type": "delete",
+      "entity": "tag",
+      "entityId": "650e8400-e29b-41d4-a716-446655440001",
+      "version": 1
+    }
+  ]
+}
+```
+
+**Operation Fields:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | No | Unique operation ID for idempotency |
+| `type` | string | Yes | Operation type: `create`, `update`, `delete` |
+| `entity` | string | Yes | Entity type: `task`, `tag` |
+| `entityId` | UUID | For update/delete | Server-assigned entity ID |
+| `tempId` | string | For create | Client-assigned temporary ID |
+| `version` | integer | For update/delete | Current entity version |
+| `payload` | object | For create/update | Entity data |
+
+**Validation Rules:**
+- `clientId`: Required, max 100 characters
+- `operations`: Required, max 100 operations per request
+- `type`: Must be one of: `create`, `update`, `delete`
+- `entity`: Must be one of: `task`, `tag`
+
+**Response: 200 OK**
+```json
+{
+  "accepted": [
+    {
+      "operationId": "op-uuid-1",
+      "entityId": "750e8400-e29b-41d4-a716-446655440002",
+      "tempId": "temp-123",
+      "entity": {
+        "id": "750e8400-e29b-41d4-a716-446655440002",
+        "title": "New Task",
+        "status": "todo",
+        "version": 1
+      },
+      "version": 1
+    }
+  ],
+  "rejected": [
+    {
+      "operationId": "op-uuid-2",
+      "reason": "CONFLICT",
+      "error": "Version conflict",
+      "serverVersion": {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "status": "in-progress",
+        "version": 3
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "entityType": "task",
+      "entityId": "550e8400-e29b-41d4-a716-446655440000",
+      "serverVersion": {"status": "in-progress", "version": 3},
+      "clientVersion": {"status": "done", "version": 2},
+      "conflictFields": ["status"],
+      "message": "Task modified by another client"
+    }
+  ],
+  "idMapping": {
+    "temp-123": "750e8400-e29b-41d4-a716-446655440002"
+  },
+  "summary": {
+    "total": 3,
+    "accepted": 2,
+    "rejected": 1,
+    "conflicts": 1
+  },
+  "serverTime": "2026-01-26T10:00:00Z",
+  "syncedAt": "2026-01-26T10:00:00Z"
+}
+```
+
+**Error Responses:**
+- `400 Bad Request` (SYNC_VALIDATION_ERROR): Invalid input data
+- `413 Payload Too Large`: More than 100 operations
+
+---
+
+### POST /api/v1/sync/pull
+
+Download changes from the server since last sync.
+
+**Authentication:** Required (Bearer token)
+
+**Request:**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/pull \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "lastSyncedAt": "2026-01-25T10:00:00Z",
+    "entities": ["task", "tag"],
+    "limit": 100
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "clientId": "mobile-app-456",
+  "lastSyncedAt": "2026-01-25T10:00:00Z",
+  "entities": ["task", "tag"],
+  "limit": 100
+}
+```
+
+**Request Fields:**
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `clientId` | string | Yes | - | Client device identifier |
+| `lastSyncedAt` | ISO8601 | No | null | Get changes after this timestamp |
+| `entities` | array | No | ["task", "tag"] | Entity types to include |
+| `limit` | integer | No | 100 | Max items to return (max 500) |
+
+**Response: 200 OK**
+```json
+{
+  "changes": {
+    "tasks": [
+      {
+        "type": "update",
+        "entity": "task",
+        "data": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "title": "Updated Task",
+          "status": "in-progress",
+          "version": 3,
+          "updatedAt": "2026-01-25T15:30:00Z"
+        },
+        "changedBy": "web-app-123",
+        "timestamp": "2026-01-25T15:30:00Z"
+      }
+    ],
+    "tags": [
+      {
+        "type": "create",
+        "entity": "tag",
+        "data": {
+          "id": "650e8400-e29b-41d4-a716-446655440003",
+          "name": "New Tag",
+          "color": "#FF5733",
+          "version": 1
+        },
+        "changedBy": "web-app-123",
+        "timestamp": "2026-01-25T14:00:00Z"
+      }
+    ]
+  },
+  "deletions": {
+    "tasks": [
+      {
+        "entityType": "task",
+        "entityId": "550e8400-e29b-41d4-a716-446655440001",
+        "deletedAt": "2026-01-25T16:00:00Z"
+      }
+    ],
+    "tags": []
+  },
+  "metadata": {
+    "serverTime": "2026-01-26T10:00:00Z",
+    "hasMore": false,
+    "changeCount": 3,
+    "oldestChange": "2026-01-25T14:00:00Z",
+    "newestChange": "2026-01-25T16:00:00Z"
+  },
+  "syncedAt": "2026-01-26T10:00:00Z"
+}
+```
+
+**Note:** Changes made by the requesting `clientId` are excluded from the results to prevent echoing back the client's own changes.
+
+**Error Responses:**
+- `400 Bad Request` (SYNC_VALIDATION_ERROR): Invalid input data
+
+---
+
+### GET /api/v1/sync/status
+
+Check sync status and pending changes count.
+
+**Authentication:** Required (Bearer token)
+
+**Query Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `clientId` | string | Yes | Client device identifier |
+| `lastSyncedAt` | ISO8601 | No | Last sync timestamp |
+
+**Request:**
+```bash
+curl -X GET "http://localhost:5000/api/v1/sync/status?clientId=mobile-app-456&lastSyncedAt=2026-01-25T10:00:00Z" \
+  -H "Authorization: Bearer <access_token>"
+```
+
+**Response: 200 OK**
+```json
+{
+  "lastSyncedAt": "2026-01-25T10:00:00Z",
+  "serverTime": "2026-01-26T10:00:00Z",
+  "pendingChanges": {
+    "tasks": 5,
+    "tags": 2,
+    "total": 7
+  },
+  "clientInfo": {
+    "clientId": "mobile-app-456",
+    "lastSeen": "2026-01-26T10:00:00Z"
+  },
+  "syncHealth": "behind",
+  "needsSync": true
+}
+```
+
+**Sync Health States:**
+
+| State | Description |
+|-------|-------------|
+| `healthy` | <= 100 pending changes, synced within 24 hours |
+| `behind` | > 100 pending changes or last sync > 24 hours ago |
+| `stale` | > 1000 pending changes or last sync > 7 days ago |
+
+**Error Responses:**
+- `400 Bad Request`: Missing clientId parameter
+
+---
+
+### POST /api/v1/sync/resolve
+
+Submit conflict resolution decision.
+
+**Authentication:** Required (Bearer token)
+
+**Request:**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/resolve \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "entityType": "task",
+    "entityId": "550e8400-e29b-41d4-a716-446655440000",
+    "resolution": "merge",
+    "localVersion": {
+      "status": "done",
+      "priority": "high"
+    },
+    "mergedData": {
+      "status": "done",
+      "title": "Merged Title from Server"
+    }
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "clientId": "mobile-app-456",
+  "entityType": "task",
+  "entityId": "550e8400-e29b-41d4-a716-446655440000",
+  "resolution": "use-local",
+  "localVersion": {
+    "status": "done",
+    "priority": "high"
+  }
+}
+```
+
+**Request Fields:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `clientId` | string | Yes | Client device identifier |
+| `entityType` | string | Yes | Entity type: `task`, `tag` |
+| `entityId` | UUID | Yes | Entity to resolve |
+| `resolution` | string | Yes | Strategy: `use-local`, `use-remote`, `merge` |
+| `localVersion` | object | For use-local | Client's version data |
+| `mergedData` | object | For merge | Merged data to apply |
+
+**Resolution Strategies:**
+
+| Strategy | Description |
+|----------|-------------|
+| `use-local` | Replace server data with client's version |
+| `use-remote` | Keep server's current version (no change) |
+| `merge` | Apply custom merged data |
+
+**Response: 200 OK**
+```json
+{
+  "success": true,
+  "entity": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Merged Title from Server",
+    "status": "done",
+    "version": 4,
+    "updatedAt": "2026-01-26T10:05:00Z"
+  },
+  "version": 4,
+  "message": "Applied merged version"
+}
+```
+
+**Error Responses:**
+- `400 Bad Request` (SYNC_VALIDATION_ERROR): Invalid input or missing required fields
+- `404 Not Found`: Entity not found
+- `409 Conflict`: New conflict exists (entity was modified again)
+
+---
+
+### POST /api/v1/sync/full
+
+Perform full bidirectional sync (push + pull in single atomic request).
+
+**Authentication:** Required (Bearer token)
+
+**Request:**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/full \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "lastSyncedAt": "2026-01-25T10:00:00Z",
+    "push": {
+      "operations": [
+        {
+          "id": "op-1",
+          "type": "create",
+          "entity": "task",
+          "tempId": "temp-1",
+          "payload": {
+            "title": "Offline Task",
+            "description": "Created while offline"
+          }
+        }
+      ]
+    },
+    "pull": {
+      "entities": ["task", "tag"],
+      "limit": 100
+    }
+  }'
+```
+
+**Request Body:**
+```json
+{
+  "clientId": "mobile-app-456",
+  "lastSyncedAt": "2026-01-25T10:00:00Z",
+  "push": {
+    "operations": []
+  },
+  "pull": {
+    "entities": ["task", "tag"],
+    "limit": 100
+  }
+}
+```
+
+**Response: 200 OK**
+```json
+{
+  "push": {
+    "accepted": [...],
+    "rejected": [...],
+    "conflicts": [...],
+    "idMapping": {...},
+    "summary": {
+      "total": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "conflicts": 0
+    }
+  },
+  "pull": {
+    "changes": {
+      "tasks": [...],
+      "tags": [...]
+    },
+    "deletions": {
+      "tasks": [],
+      "tags": []
+    },
+    "metadata": {
+      "serverTime": "2026-01-26T10:00:00Z",
+      "hasMore": false,
+      "changeCount": 5
+    }
+  },
+  "syncCompleted": true,
+  "serverTime": "2026-01-26T10:00:00Z",
+  "syncedAt": "2026-01-26T10:00:00Z"
+}
+```
+
+**Behavior:**
+- Push operations are executed first
+- Pull is executed after push completes
+- Pull excludes changes just pushed by this client
+- Both results are returned in a single response
+
+**Error Responses:**
+- `400 Bad Request` (SYNC_VALIDATION_ERROR): Invalid input data
+- `413 Payload Too Large`: More than 100 push operations
+
+---
+
+### Sync Workflow Example
+
+This example demonstrates a complete offline sync workflow.
+
+**1. Check sync status**
+```bash
+curl -X GET "http://localhost:5000/api/v1/sync/status?clientId=mobile-app-456&lastSyncedAt=2026-01-25T10:00:00Z" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+**2. Push offline changes**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/push \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "operations": [
+      {
+        "id": "op-offline-1",
+        "type": "create",
+        "entity": "task",
+        "tempId": "offline-task-1",
+        "payload": {
+          "title": "Task created offline",
+          "description": "Will sync when online"
+        }
+      }
+    ]
+  }'
+```
+
+**3. Handle conflicts (if any)**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/resolve \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "entityType": "task",
+    "entityId": "550e8400-e29b-41d4-a716-446655440000",
+    "resolution": "use-local",
+    "localVersion": {"status": "done"}
+  }'
+```
+
+**4. Pull remote changes**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/pull \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "lastSyncedAt": "2026-01-25T10:00:00Z"
+  }'
+```
+
+**5. Or use full sync for everything at once**
+```bash
+curl -X POST http://localhost:5000/api/v1/sync/full \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "clientId": "mobile-app-456",
+    "lastSyncedAt": "2026-01-25T10:00:00Z",
+    "push": {"operations": [...]},
+    "pull": {"entities": ["task", "tag"]}
+  }'
+```
+
+---
+
 ## Data Models
 
 ### Task Model
@@ -1352,7 +2008,7 @@ The Task model represents a task in the system with full support for versioning,
 
 ### Tag Model
 
-Tags allow users to categorize and organize their tasks with color-coded labels.
+Tags allow users to categorize and organize their tasks with color-coded labels. Tags support offline sync with soft delete capability.
 
 **Fields:**
 
@@ -1364,6 +2020,11 @@ Tags allow users to categorize and organize their tasks with color-coded labels.
 | `color` | string | No | '#808080' | Hex color code (7 chars including #) |
 | `createdAt` | datetime | No | current time | ISO 8601 format with timezone |
 | `updatedAt` | datetime | No | current time | Updated automatically on modification |
+| `version` | integer | No | 1 | Incremented on each update for optimistic locking |
+| `lastSyncedAt` | datetime | Yes | null | Sync tracking for offline clients |
+| `clientId` | string | Yes | null | Max 100 chars, identifies the source client |
+| `isDeleted` | boolean | No | false | Soft delete flag |
+| `deletedAt` | datetime | Yes | null | Populated on soft delete |
 
 **Relationships:**
 - **User**: Many-to-One relationship (many tags belong to one user)
@@ -1371,6 +2032,10 @@ Tags allow users to categorize and organize their tasks with color-coded labels.
 
 **Constraints:**
 - Unique constraint on (userId, name): Each user can have only one tag with a given name
+
+**Database Indexes:**
+- `idx_tags_updated`: (updatedAt) - for sync operations
+- `idx_tags_user_sync`: (userId, updatedAt, isDeleted) - for efficient sync queries
 
 ---
 
@@ -1692,8 +2357,10 @@ curl -X PATCH http://localhost:5000/api/v1/tasks/$TASK_ID \
 
 **7. Delete task (soft delete)**
 ```bash
-curl -X DELETE "http://localhost:5000/api/v1/tasks/$TASK_ID?version=3" \
-  -H "Authorization: Bearer $TOKEN"
+curl -X DELETE "http://localhost:5000/api/v1/tasks/$TASK_ID" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"version": 3}'
 ```
 
 **8. Bulk operations**
@@ -1995,7 +2662,7 @@ For validation errors (400), the response includes field-specific errors:
 ### Cookie Security
 - **HTTPOnly**: Prevents JavaScript access
 - **Secure**: HTTPS only in production
-- **SameSite**: Strict (prevents CSRF)
+- **SameSite**: `Strict` in production (prevents CSRF), `Lax` in development
 - **Path**: Scoped to `/api/v1/auth` only
 
 ### Rate Limiting
@@ -2073,7 +2740,7 @@ All endpoints are prefixed with `/api/v1`. Future versions will use `/api/v2`, e
 
 ---
 
-**Last Updated:** January 24, 2026
+**Last Updated:** February 18, 2026
 **API Version:** 1.0
 **Author:** Samuel Olumide Oluwole
 
