@@ -948,3 +948,15 @@ WHERE tasks.user_id = %(user_id_1)s::UUID AND tasks.is_deleted = false) AS anon_
 [2026-02-20 21:33:05,651] INFO in app: Application started in development mode
 [2026-02-20 21:33:05,652] INFO in app: API version: 1.0.0
 [2026-02-20 21:33:05,652] INFO in app: Database: localhost:5432/tms_dev
+[2026-02-21 09:28:26,436] INFO in database: Database initialized successfully
+[2026-02-21 09:28:26,463] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-02-21 09:28:26,506] INFO in app: Blueprints registerd successfully
+[2026-02-21 09:28:26,509] INFO in app: Application started in development mode
+[2026-02-21 09:28:26,509] INFO in app: API version: 1.0.0
+[2026-02-21 09:28:26,509] INFO in app: Database: localhost:5432/tms_dev
+[2026-02-21 09:28:30,150] INFO in database: Database initialized successfully
+[2026-02-21 09:28:30,150] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-02-21 09:28:30,154] INFO in app: Blueprints registerd successfully
+[2026-02-21 09:28:30,154] INFO in app: Application started in development mode
+[2026-02-21 09:28:30,154] INFO in app: API version: 1.0.0
+[2026-02-21 09:28:30,154] INFO in app: Database: localhost:5432/tms_dev

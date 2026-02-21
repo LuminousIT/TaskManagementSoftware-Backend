@@ -273,6 +273,7 @@ All routes versioned under `/api/v1`:
 ```
 /api/v1/
 ├── health          GET         → Health check
+├── dashboard       GET         → Task summary stats
 ├── auth/
 │   ├── register    POST        → Create account
 │   ├── login       POST        → Get tokens
@@ -318,6 +319,7 @@ All routes versioned under `/api/v1`:
 | `TaskService` | get_tasks, create, update, delete, restore | Task CRUD with filtering |
 | `TagService` | get_tags, create, update, delete | Tag management |
 | `SyncService` | push, pull, status, resolve, full | Offline-first sync |
+| `DashboardService` | get_summary | Aggregated task statistics |
 
 ---
 
