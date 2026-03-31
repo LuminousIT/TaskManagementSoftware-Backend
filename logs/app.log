@@ -960,3 +960,51 @@ WHERE tasks.user_id = %(user_id_1)s::UUID AND tasks.is_deleted = false) AS anon_
 [2026-02-21 09:28:30,154] INFO in app: Application started in development mode
 [2026-02-21 09:28:30,154] INFO in app: API version: 1.0.0
 [2026-02-21 09:28:30,154] INFO in app: Database: localhost:5432/tms_dev
+[2026-02-21 12:07:06,849] INFO in database: Database initialized successfully
+[2026-02-21 12:07:06,851] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-02-21 12:07:06,855] INFO in app: Blueprints registerd successfully
+[2026-02-21 12:07:06,855] INFO in app: Application started in development mode
+[2026-02-21 12:07:06,855] INFO in app: API version: 1.0.0
+[2026-02-21 12:07:06,855] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-02-21 12:07:07,402] INFO in database: Database initialized successfully
+[2026-02-21 12:07:07,403] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-02-21 12:07:07,407] INFO in app: Blueprints registerd successfully
+[2026-02-21 12:07:07,407] INFO in app: Application started in development mode
+[2026-02-21 12:07:07,407] INFO in app: API version: 1.0.0
+[2026-02-21 12:07:07,407] INFO in app: Database: localhost:5432/tms_dev
+[2026-02-21 13:16:30,834] INFO in database: Database initialized successfully
+[2026-02-21 13:16:30,842] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-02-21 13:16:30,850] INFO in app: Blueprints registerd successfully
+[2026-02-21 13:16:30,850] INFO in app: Application started in development mode
+[2026-02-21 13:16:30,850] INFO in app: API version: 1.0.0
+[2026-02-21 13:16:30,850] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-02-21 13:16:31,574] INFO in database: Database initialized successfully
+[2026-02-21 13:16:31,575] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-02-21 13:16:31,579] INFO in app: Blueprints registerd successfully
+[2026-02-21 13:16:31,579] INFO in app: Application started in development mode
+[2026-02-21 13:16:31,579] INFO in app: API version: 1.0.0
+[2026-02-21 13:16:31,579] INFO in app: Database: localhost:5432/tms_dev
+[2026-03-31 10:42:35,240] INFO in database: Database initialized successfully
+[2026-03-31 10:42:35,241] INFO in app: CORS enabled for origins: ['http://localhost:3000']
+[2026-03-31 10:42:35,245] INFO in app: Blueprints registerd successfully
+[2026-03-31 10:42:35,245] INFO in app: Application started in development mode
+[2026-03-31 10:42:35,245] INFO in app: API version: 1.0.0
+[2026-03-31 10:42:35,246] INFO in app: Database: postgresql://localhost/tms_dev
+[2026-03-31 10:42:36,813] INFO in database: Database initialized successfully
+[2026-03-31 10:42:36,814] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-03-31 10:42:36,818] INFO in app: Blueprints registerd successfully
+[2026-03-31 10:42:36,818] INFO in app: Application started in development mode
+[2026-03-31 10:42:36,818] INFO in app: API version: 1.0.0
+[2026-03-31 10:42:36,818] INFO in app: Database: localhost:5432/tms_dev
+[2026-03-31 09:39:15,374] INFO in database: Database initialized successfully
+[2026-03-31 09:39:15,379] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-03-31 09:39:15,385] INFO in app: Blueprints registerd successfully
+[2026-03-31 09:39:15,385] INFO in app: Application started in development mode
+[2026-03-31 09:39:15,385] INFO in app: API version: 1.0.0
+[2026-03-31 09:39:15,385] INFO in app: Database: db:5432/tms_dev
+[2026-03-31 09:39:15,965] INFO in database: Database initialized successfully
+[2026-03-31 09:39:15,966] INFO in app: CORS enabled for origins: ['http://localhost:3000', ' http://localhost:5173']
+[2026-03-31 09:39:15,971] INFO in app: Blueprints registerd successfully
+[2026-03-31 09:39:15,971] INFO in app: Application started in development mode
+[2026-03-31 09:39:15,972] INFO in app: API version: 1.0.0
+[2026-03-31 09:39:15,972] INFO in app: Database: db:5432/tms_dev
